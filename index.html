@@ -1,146 +1,224 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سويجو - المتجر الذكي</title>
-    <link rel="stylesheet" href="css/style.css?v=20261023-2">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سويجو — سويجات ذكية لبيتك</title>
+  <meta name="description" content="سويجات وجوزات ومقابس ذكية WiFi تشتغل مع Smart Life وأليكسا وجوجل. شوف طريقة الربط لكل منتج، شنو يجي بالعلبة، واطلب على الواتساب. ضمان سنة، توصيل لكل المحافظات.">
+  <meta name="theme-color" content="#6fb5a1">
+  <link rel="preload" href="assets/fonts/readex-pro-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=20261220-8">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 </head>
 <body>
-    <div class="bg-glow bg-glow-1"></div>
-    <div class="bg-glow bg-glow-2"></div>
-    <div class="bg-glow bg-glow-3"></div>
-    <header class="site-header">
-        <div class="header-inner">
-            <a href="#home" class="brand"><span class="brand-icon">&#9889;</span><h1>سويجو</h1></a>
-            <nav class="main-nav" id="main-nav">
-                <a href="#home" class="nav-link active">الرئيسية</a>
-                <a href="#products" class="nav-link">المنتجات</a>
-                <a href="#catalog-section" class="nav-link">الكتالوج</a>
-                <a href="#contact" class="nav-link">تواصل معنا</a>
-            </nav>
-            <div class="header-actions">
-                <button id="header-cart-btn" class="cart-btn" title="عربة التسوق" aria-label="عرض عربة التسوق">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-                    <span id="cart-count" class="cart-badge">0</span>
-                </button>
-                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="القائمة"><span></span><span></span><span></span></button>
-            </div>
+  <a class="skip" href="#shop">تخطّى للمنتجات</a>
+
+  <header class="bar">
+    <a href="#home" class="brand" aria-label="سويجو — الرئيسية">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6"/><circle cx="16" cy="16" r="5.5"/></svg>
+      <span>سويجو</span>
+    </a>
+    <nav class="bar-nav" aria-label="أقسام الموقع">
+      <a href="#plan">خطّط بيتك</a>
+      <a href="#shop">المنتجات</a>
+      <a href="#neutral">النيوترال</a>
+      <a href="#pair">الربط بالتطبيق</a>
+    </nav>
+    <button class="cart-btn" id="cart-open" type="button" aria-label="السلة، 0 قطع">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.2 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L21 8H6.1"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- الحايط: جرّب السويج -->
+    <section id="home" class="wall wall--salon hero" data-lit="0">
+      <div class="hero-lamps" id="hero-lamps" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <div class="hero-copy">
+        <h1>دوس على اللمسة<br>وشوف الضوّ يشتغل</h1>
+        <p class="lede">سويجات زجاجية ذكية تبدّل سويجك القديم بنفس العلبة. تشغّلها بيدك، من التلفون، أو بصوتك.</p>
+      </div>
+
+      <div class="hero-stage">
+        <div class="plate plate--hero" id="hero-plate" role="group" aria-label="سويج تجريبي"></div>
+        <p class="hero-hint" id="hero-hint">اللمسات تشتغل — جرّبها</p>
+      </div>
+
+      <div class="hero-buy">
+        <div class="gang-picker" role="radiogroup" aria-label="عدد الخطوط">
+          <button type="button" role="radio" data-gangs="1">أحادي</button>
+          <button type="button" role="radio" data-gangs="2">ثنائي</button>
+          <button type="button" role="radio" data-gangs="3">ثلاثي</button>
+          <button type="button" role="radio" data-gangs="4">رباعي</button>
         </div>
-    </header>
-    <main>
-        <section id="home" class="hero">
-            <div class="hero-content">
-                <div class="hero-badge">&#10024; أجهزة ذكية بتصميم عصري</div>
-                <h2 class="hero-title">حوّل منزلك<br><span class="gradient-text">إلى منزل ذكي</span></h2>
-                <p class="hero-desc">سويجات ذكية متوافقة مع أليكسا وجوجل هوم — تحكّم بمنزلك من أي مكان في العالم</p>
-                <div class="hero-buttons">
-                    <a href="#products" class="btn btn-primary">تصفّح المنتجات</a>
-                    <a href="#catalog-section" class="btn btn-outline">تحميل الكتالوج</a>
-                </div>
-                <div class="hero-compat">
-                    <span class="compat-label">متوافق مع</span>
-                    <div class="compat-logos">
-                        <img src="alexa.png" alt="أليكسا" loading="lazy">
-                        <img src="googlehome.png" alt="Google Home" loading="lazy">
-                        <img src="smartlife.png" alt="Smart Life" loading="lazy">
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section id="gift" class="gift-section">
-            <div class="gift-card">
-                <span class="gift-spark s1">✦</span><span class="gift-spark s2">✦</span><span class="gift-spark s3">✧</span><span class="gift-spark s4">✦</span>
-                <div class="gift-box" aria-hidden="true">
-                    <svg viewBox="0 0 120 120" width="120" height="120">
-                        <defs>
-                            <linearGradient id="giftBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e7cff"/><stop offset="1" stop-color="#5a4bd1"/></linearGradient>
-                            <linearGradient id="giftLid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a29bfe"/><stop offset="1" stop-color="#6c5ce7"/></linearGradient>
-                        </defs>
-                        <rect x="22" y="56" width="76" height="54" rx="6" fill="url(#giftBody)"/>
-                        <rect x="53" y="56" width="14" height="54" fill="#ffd36e"/>
-                        <g class="gift-lid">
-                            <path d="M60 38 C44 18 26 26 36 38 Z" fill="#ffd36e"/>
-                            <path d="M60 38 C76 18 94 26 84 38 Z" fill="#ffd36e"/>
-                            <rect x="16" y="38" width="88" height="20" rx="5" fill="url(#giftLid)"/>
-                            <rect x="53" y="38" width="14" height="20" fill="#ffc94a"/>
-                        </g>
-                    </svg>
-                </div>
-                <div class="gift-content">
-                    <span class="gift-tag">🎁 هدية لك من سويجو</span>
-                    <h2 class="gift-title">خصم <span class="gradient-text">1,000 د.ع</span> على طلبك</h2>
-                    <p class="gift-desc">استخدم كود الخصم عند إتمام الطلب إذا كانت قيمة مشترياتك أكثر من 25,000 د.ع</p>
-                    <div class="gift-code-row">
-                        <div class="gift-code" dir="ltr">BRHM</div>
-                        <button type="button" class="btn btn-primary gift-btn" data-copy-coupon="BRHM"><span class="gift-btn-label">انسخ الكود وفعّله</span></button>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section id="products" class="products-section">
-            <div class="section-header"><h2 class="section-title">منتجاتنا</h2><p class="section-desc">اكتشف مجموعتنا الكاملة من الأجهزة الذكية</p></div>
-            <div class="categories-filter">
-                <button class="cat-btn active" data-filter="all">الكل</button>
-                <button class="cat-btn" data-filter="switches">سويجات</button>
-                <button class="cat-btn" data-filter="lighting">إنارة</button>
-                <button class="cat-btn" data-filter="controllers">أجهزة تحكم</button>
-                <button class="cat-btn" data-filter="sensors">حسّاسات</button>
-                <button class="cat-btn" data-filter="sockets">مقابس</button>
-            </div>
-            <div class="product-list">
-                <article class="product-card" data-id="1" data-price="12000" data-category="switches" data-description="وحدة ميني سويج ثنائي صغيرة تُركّب داخل العلبة للتحكم بخطين كهربائيين من المفتاح أو التطبيق."><div class="card-img"><img src="switch (1).png" alt="ميني سويج ثنائي" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>ميني سويج ثنائي</h3><p class="price">12,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span><span class="color-dot" style="background:#111;border-color:#333" title="أسود"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="2" data-price="8000" data-stock="out" data-category="switches" data-description="وحدة ميني سويج أحادي مدمجة للتحكم بخط واحد مع تركيب مخفي داخل العلبة وتشغيل عن بُعد."><div class="card-img"><img src="switch (2).png" alt="ميني سويج أحادي" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>ميني سويج أحادي</h3><p class="price">8,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span><span class="color-dot" style="background:#111;border-color:#333" title="أسود"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="5" data-price="20000" data-category="switches" data-description="مفتاح ذكي ثلاثي بواجهة زجاجية أنيقة للتحكم بثلاث دوائر إنارة من مكان واحد."><div class="card-img"><img src="switch (5).png" alt="سويج ثلاثي" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>سويج ثلاثي</h3><p class="price">20,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="6" data-price="20000" data-category="controllers" data-description="روتر زكبي (Hub) يعمل كبوابة مركزية لربط الأجهزة الذكية وإدارتها من التطبيق بسهولة."><div class="card-img"><img src="switch (6).png" alt="روتر زكبي (Hub)" loading="lazy"></div><div class="card-body"><span class="card-category">أجهزة تحكم</span><h3>روتر زكبي (Hub)</h3><p class="price">20,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="7" data-price="20000" data-category="switches" data-description="مقبس جداري ذكي 13 أمبير بتصميم أنيق مناسب لتشغيل الأجهزة المنزلية والتحكم بها بسهولة."><div class="card-img"><img src="switch (7).png" alt="مقبس سويج 13 أمبير" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>مقبس سويج 13 أمبير</h3><p class="price">20,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="8" data-price="22000" data-old-price="25000" data-category="switches" data-description="مفتاح ذكي رباعي بواجهة زجاجية يمنحك تحكمًا واضحًا بأربع دوائر إنارة بتصميم عصري."><div class="card-img"><span class="sale-badge">خصم</span><img src="switch (8).png" alt="سويج رباعي" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>سويج رباعي</h3><p class="price"><del class="old-price">25,000</del> 22,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="9" data-price="25000" data-category="switches" data-description="سويج سخان 40 أمبير مخصص للأحمال العالية مع تشغيل آمن وتصميم مناسب للاستخدام اليومي."><div class="card-img"><img src="switch (9).png" alt="سويج سخّان 40 أمبير" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>سويج سخّان 40 أمبير</h3><p class="price">25,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="11" data-price="20000" data-stock="out" data-category="switches" data-description="سويج سبلت 20 أمبير مناسب للمكيفات مع تشغيل وفصل مباشر وتحمل ملائم للأجهزة الثقيلة."><div class="card-img"><img src="switch (11).png" alt="سويج سبلت 20 أمبير" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>سويج سبلت 20 أمبير</h3><p class="price">20,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span><span class="color-dot" style="background:#111;border-color:#333" title="أسود"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="12" data-price="10000" data-category="sockets" data-description="مقبس محمول 20 أمبير عملي وسهل النقل، مناسب للتوصيل السريع والاستخدام اليومي."><div class="card-img"><img src="switch (12).png?v=20260504-2" alt="مقبس محمول 20 أمبير" loading="lazy"></div><div class="card-body"><span class="card-category">مقابس</span><h3>مقبس محمول 20 أمبير</h3><p class="price">10,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="13" data-price="10000" data-category="lighting" data-description="مصباح ذكي متعدد الألوان يتيح تغيير الإضاءة والأجواء من التطبيق أو الأوامر الصوتية."><div class="card-img"><img src="switch (13).png" alt="مصباح ذكي متعدّد الألوان" loading="lazy"></div><div class="card-body"><span class="card-category">إنارة</span><h3>مصباح ذكي متعدّد الألوان</h3><p class="price">10,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="14" data-price="25000" data-category="sensors" data-description="حساس ذكي يجمع بين كشف الدخان وقياس الحرارة والرطوبة مع تنبيهات فورية عند الطوارئ."><div class="card-img"><img src="switch (14).png" alt="حسّاس دخان ورطوبة وحرارة" loading="lazy"></div><div class="card-body"><span class="card-category">حسّاسات</span><h3>حسّاس دخان ورطوبة وحرارة</h3><p class="price">25,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="15" data-price="10000" data-category="controllers" data-description="ريموت IR ذكي يرسل أوامر الأشعة تحت الحمراء لتشغيل الأجهزة التقليدية من الهاتف."><div class="card-img"><img src="switch (15).png" alt="ريموت IR" loading="lazy"></div><div class="card-body"><span class="card-category">أجهزة تحكم</span><h3>ريموت IR</h3><p class="price">10,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#111;border-color:#333" title="أسود"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="16" data-price="20000" data-category="switches" data-description="سويج مروحة بواجهة زجاجية ولمسات مخصصة للتحكم بالتشغيل والسرعات بشكل واضح وأنيق."><div class="card-img"><img src="switch (16).png?v=20260504-2" alt="سويج مروحة" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>سويج مروحة</h3><p class="price">20,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span><span class="color-dot" style="background:#111;border-color:#333" title="أسود"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="17" data-price="20000" data-category="switches" data-description="جوزة ذكية 63 أمبير مزودة بقياس استهلاك وحماية كهربائية مع تشغيل وفصل مباشر من التطبيق."><div class="card-img"><img src="switch (17).png" alt="جوزة ذكية 63 أمبير" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>جوزة ذكية 63 أمبير</h3><p class="price">20,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="18" data-price="17000" data-category="switches" data-description="سويج ثنائي بواجهة زجاجية ولمستين واضحتين يمنح مظهرًا أنيقًا وتحكمًا عمليًا في الإضاءة."><div class="card-img"><img src="switch (18).png" alt="سويج ثنائي" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>سويج ثنائي</h3><p class="price">17,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span><span class="color-dot" style="background:#111;border-color:#333" title="أسود"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="21" data-price="15000" data-category="switches" data-description="سويج أحادي بواجهة زجاجية بسيطة ولمسة واحدة واضحة تناسب الغرف والممرات."><div class="card-img"><img src="switch (21).png" alt="سويج أحادي" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>سويج أحادي</h3><p class="price">15,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span><span class="color-dot" style="background:#111;border-color:#333" title="أسود"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="4" data-price="10000" data-stock="out" data-category="switches" data-description="سويج صغير على شكل وحدة داخلية مدمجة، مناسب لتحويل المفتاح التقليدي إلى تحكم ذكي بمساحة تركيب قليلة."><div class="card-img"><img src="switch (4).png?v=20260504-2" alt="سويج صغير" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>سويج صغير</h3><p class="price">10,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="10" data-price="65000" data-category="sockets" data-description="جوزة ثلاثية ذكية على هيئة قاطع حماية ثلاثي، مناسبة لمراقبة وفصل الأحمال الكبيرة عن بُعد."><div class="card-img"><img src="switch (10).png?v=20260504-2" alt="جوزة ثلاثية" loading="lazy"></div><div class="card-body"><span class="card-category">مقابس</span><h3>جوزة ثلاثية</h3><p class="price">65,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="19" data-price="15000" data-category="switches" data-description="سجة بلكات محمولة بطول 30 سم بتصميم نحيف وواجهة عملية، مناسبة للشحن والتشغيل في المساحات الصغيرة."><div class="card-img"><img src="switch (19).png?v=20260504-2" alt="سجة 30 سم" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>سجة 30 سم</h3><p class="price">15,000 <small>د.ع</small></p></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="30" data-price="20000" data-category="switches" data-description="سجة بلكات محمولة بطول 40 سم بتصميم نحيف وواجهة عملية، مناسبة للشحن والتشغيل في المساحات الصغيرة."><div class="card-img"><img src="switch (19).png?v=20260504-2" alt="سجة 40 سم" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>سجة 40 سم</h3><p class="price">20,000 <small>د.ع</small></p></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="20" data-price="15000" data-stock="out" data-category="switches" data-description="ميني سويج ثلاثي كوحدة داخلية للتحكم بثلاثة خطوط كهربائية من خلف المفتاح التقليدي."><div class="card-img"><img src="switch (20).png?v=20260504-2" alt="ميني سويج ثلاثي" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>ميني سويج ثلاثي</h3><p class="price">15,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="22" data-price="17000" data-stock="out" data-category="switches" data-description="ميني سويج رباعي كوحدة داخلية مدمجة تمنحك التحكم بأربع دوائر كهربائية من نقطة واحدة."><div class="card-img"><img src="switch (22).png?v=20260504-2" alt="ميني سويج رباعي" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>ميني سويج رباعي</h3><p class="price">17,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="25" data-price="15000" data-category="switches" data-description="سمارت سويج DC كوحدة تحكم للتيار المستمر، مناسب لإضاءة LED أو الأجهزة العاملة بجهد DC."><div class="card-img"><img src="switch (25).png?v=20260504-2" alt="سمارت سويج DC" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>سمارت سويج DC</h3><p class="price">15,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="26" data-price="45000" data-category="switches" data-description="جوزة ذكية ثنائية 32 أمبير بقطبين تُركّب على اللوحة الكهربائية للتحكم بالتشغيل والفصل عن بُعد مع حماية من الأحمال الزائدة."><div class="card-img"><img src="switch (26).png" alt="جوزة ذكية ثنائية 32 أمبير" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>جوزة ذكية ثنائية 32 أمبير</h3><p class="price">45,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="27" data-price="75000" data-category="switches" data-description="جوزة ذكية رباعية 63 أمبير بأربعة أقطاب مناسبة للأحمال الكبيرة والخطوط الثلاثية مع تشغيل وفصل عن بُعد من التطبيق."><div class="card-img"><img src="switch (27).png" alt="جوزة ذكية رباعية 63 أمبير" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>جوزة ذكية رباعية 63 أمبير</h3><p class="price">75,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="28" data-price="18000" data-category="switches" data-description="جوزة ذكية أحادية 63 أمبير بتصميم نحيف تُركّب على سكة اللوحة الكهربائية للتشغيل والفصل عن بُعد وجدولة الأوقات."><div class="card-img"><img src="switch (28).png" alt="جوزة ذكية 63 أمبير" loading="lazy"></div><div class="card-body"><span class="card-category">سويجات</span><h3>جوزة ذكية 63 أمبير</h3><p class="price">18,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-                <article class="product-card" data-id="29" data-price="12000" data-category="sensors" data-description="حسّاس ذكي للأبواب والشبابيك يرسل تنبيهًا فوريًا إلى هاتفك عند الفتح أو الإغلاق ويمكن ربطه بالأتمتة."><div class="card-img"><img src="switch (29).png" alt="حسّاس باب ذكي" loading="lazy"></div><div class="card-body"><span class="card-category">حسّاسات</span><h3>حسّاس باب ذكي</h3><p class="price">12,000 <small>د.ع</small></p><div class="color-options"><span class="color-dot" style="background:#fff;border-color:#ccc" title="أبيض"></span></div></div><div class="card-actions"><div class="qty-control"><button class="qty-btn qty-decrease" aria-label="إنقاص">−</button><span class="qty" data-qty>1</span><button class="qty-btn qty-increase" aria-label="زيادة">+</button></div><button class="add-cart-btn" aria-label="إضافة للعربة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg> أضف</button></div></article>
-            </div>
-        </section>
-        <section id="catalog-section" class="catalog-section">
-            <div class="catalog-card">
-                <div class="catalog-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
-                <h2>كتالوج المنتجات</h2>
-                <p>حمّل كتالوج المنتجات بصيغة PDF — يتضمّن جميع المنتجات مع الصور والأسعار والأوصاف</p>
-                <button id="download-catalog" class="btn btn-primary btn-lg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> تحميل الكتالوج PDF</button>
-            </div>
-        </section>
-        <section id="contact" class="contact-section">
-            <div class="section-header"><h2 class="section-title">تواصل معنا</h2><p class="section-desc">لديك استفسار؟ نحن هنا لمساعدتك</p></div>
-            <div class="contact-buttons">
-                <a href="https://wa.me/9647774823205" target="_blank" class="contact-card whatsapp-card"><img src="whatsapp.png" alt="واتساب" width="32" height="32"><div><strong>واتساب</strong><span>راسلنا مباشرة</span></div></a>
-                <a href="https://instagram.com/swi.cho" target="_blank" class="contact-card instagram-card"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><div><strong>انستغرام</strong><span>تابعنا @swi.cho</span></div></a>
-                <a href="https://web.facebook.com/profile.php?id=61565971287315" target="_blank" class="contact-card facebook-card"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.3c0-.9.3-1.5 1.6-1.5H16.5V5.1c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 4V11H8v3h2.4v7h3.1z"/></svg><div><strong>فيسبوك</strong><span>زور صفحتنا الرسمية</span></div></a>
-            </div>
-        </section>
-    </main>
-    <footer><div class="footer-inner"><p>جميع الحقوق محفوظة &copy; <span id="year"></span> سويجو</p></div></footer>
-    <div id="cart-overlay" class="modal-overlay" aria-hidden="true"></div>
-    <aside id="cart-modal" class="modal" role="dialog" aria-label="عربة التسوق" aria-hidden="true"><div class="modal-header"><h3>🛒 عربة التسوق</h3><button id="cart-close" class="modal-close" aria-label="إغلاق">✕</button></div><div id="cart-modal-content" class="modal-body"></div></aside>
-    <div id="product-overlay" class="modal-overlay" aria-hidden="true"></div>
-    <aside id="product-modal" class="modal product-modal" role="dialog" aria-label="تفاصيل المنتج" aria-hidden="true"><div class="modal-header"><h3>تفاصيل المنتج</h3><button id="product-close" class="modal-close" aria-label="إغلاق">✕</button></div><div id="product-modal-content" class="modal-body"></div></aside>
-    <script src="js/main.js?v=20261023-1"></script>
+        <div class="hero-product">
+          <div class="hero-title">
+            <strong class="hero-name" id="hero-name">سويج ثلاثي</strong>
+            <span class="hero-price" id="hero-price">20,000 د.ع</span>
+          </div>
+          <ul class="hero-facts">
+            <li>يحتاج سلك نيوترال بالعلبة</li>
+            <li id="hero-load">600 واط لكل خط</li>
+            <li>WiFi — بدون جهاز إضافي</li>
+          </ul>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-ink" id="hero-add">أضف للسلة</button>
+          <a class="btn btn-glass" id="hero-more" href="#p/5">طريقة الربط والعلبة</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- الإزارة: خدمات المتجر -->
+    <section class="skirting" aria-label="خدمات المتجر">
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>ضمان سنة</b> على المنتجات</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span><b>تركيب ببغداد</b> — الأجور بالاتفاق</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span><b>توصيل 5,000 د.ع</b> لكل المحافظات</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>يشتغل مع <b>Smart Life</b> وأليكسا وجوجل</span></li>
+      </ul>
+    </section>
+
+    <!-- مخطط البيت -->
+    <section id="plan" class="plan-section">
+      <div class="section-head">
+        <h2>خطّط بيتك غرفة غرفة</h2>
+        <p>اضغط على أي غرفة بالمخطط ونكلك شنو تحتاج بيها، وكم تكلّف.</p>
+      </div>
+      <div class="plan-layout">
+        <div class="plan-board">
+          <svg id="house-plan" class="house-plan" viewBox="0 0 360 300" role="group" aria-label="مخطط بيت"></svg>
+          <p class="plan-note">مخطط توضيحي — غرف بيتك ممكن تختلف.</p>
+        </div>
+        <div class="plan-panel" id="plan-panel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- المنتجات: كل قسم على حايطه -->
+    <section id="shop" class="shop" aria-label="المنتجات">
+      <h2 class="shop-title">المنتجات</h2>
+      <nav class="shop-jump" id="shop-jump" aria-label="أقسام المنتجات"></nav>
+      <div id="shop-walls"></div>
+    </section>
+
+    <!-- النيوترال -->
+    <section id="neutral" class="neutral-section">
+      <div class="section-head">
+        <h2>علبة سويجك بيها نيوترال؟</h2>
+        <p>السويجات الزجاجية تحتاج سلك نيوترال (N) حتى تبقى شغّالة ومتصلة بالواي فاي، والميني سويجات عدنا بيها طرف N هم. افحص علبتك بدقيقة:</p>
+      </div>
+      <div class="neutral-layout">
+        <ol class="neutral-steps">
+          <li><b>اطفي الجوزة</b> مال الغرفة من لوحة الكهرباء.</li>
+          <li><b>فك السويج القديم</b> من العلبة وطلّعه شوية لبرّه.</li>
+          <li data-hl="n" tabindex="0"><b>شوف الأسلاك:</b> النيوترال عادةً سلك أزرق<span class="chip-n" aria-hidden="true"></span>(N بالرسم)، يا مربوط حزمة بالعلبة يا جاي من الجوزة.</li>
+        </ol>
+        <div class="neutral-check">
+          <div class="box-illus" id="box-illus" data-neutral="yes" aria-hidden="true">
+            <svg viewBox="0 0 220 170">
+              <rect x="20" y="10" width="180" height="150" rx="12" class="box-wall"/>
+              <rect x="40" y="30" width="140" height="110" rx="8" class="box-cavity"/>
+              <path class="wire w-l" d="M72 30 C72 64 82 76 92 98"/>
+              <path class="wire w-l1" d="M110 30 C112 62 106 80 108 98"/>
+              <path class="wire w-n" d="M150 30 C152 70 160 96 140 120 C124 136 96 132 82 124"/>
+              <rect x="84" y="96" width="52" height="20" rx="4" class="box-sw"/>
+              <text x="66" y="48" class="box-lbl">L</text>
+              <text x="117" y="48" class="box-lbl">L1</text>
+              <text x="157" y="48" class="box-lbl w-n-lbl">N</text>
+            </svg>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="شنو شفت بالعلبة؟">
+            <button type="button" role="radio" aria-checked="true" data-neutral="yes">شفت سلك أزرق</button>
+            <button type="button" role="radio" aria-checked="false" data-neutral="no">بس سلكين، ماكو أزرق</button>
+          </div>
+          <div class="neutral-result" id="neutral-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الربط بالتطبيق -->
+    <section id="pair" class="pair-section">
+      <div class="section-head">
+        <h2>تربطه بالتطبيق بخمس دقايق</h2>
+        <p>كل منتجات سويجو WiFi وتنضاف على تطبيق Smart Life (أو Tuya)، وبعدها تربطها بأليكسا أو Google Home إذا تحب.</p>
+      </div>
+      <div class="pair-layout">
+        <div class="pair-device" aria-hidden="true">
+          <div class="plate plate--pair">
+            <span class="gang"><span class="ring" id="pair-ring"></span></span>
+            <span class="wifi-dot" id="pair-dot"></span>
+          </div>
+          <p class="pair-led" id="pair-led"></p>
+        </div>
+        <div class="pair-steps">
+          <ol id="pair-list"></ol>
+          <div class="pair-nav">
+            <button type="button" class="btn btn-glass" id="pair-prev">السابق</button>
+            <span id="pair-pos" aria-live="polite"></span>
+            <button type="button" class="btn btn-ink" id="pair-next">التالي</button>
+          </div>
+          <div class="pair-apps">
+            <img src="smartlife.png" alt="Smart Life" loading="lazy" width="40" height="40">
+            <img src="alexa.png" alt="أليكسا" loading="lazy" width="40" height="40">
+            <img src="googlehome.png" alt="Google Home" loading="lazy" width="40" height="40">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- هدية -->
+    <section id="gift" class="gift">
+      <div class="gift-inner plate">
+        <h2>هدية: خصم 1,000 د.ع</h2>
+        <p>إذا طلبك أكثر من 25,000 د.ع، فعّل الكود قبل ما ترسل الطلب.</p>
+        <div class="gift-row">
+          <code class="gift-code" dir="ltr">BRHM</code>
+          <button type="button" class="btn btn-ink" id="gift-btn">فعّل الكود</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- الأرضية: كتالوج + تواصل -->
+  <footer class="floor" id="contact">
+    <div class="floor-inner">
+      <div class="floor-col">
+        <h2>كتالوج PDF</h2>
+        <p>كل المنتجات بالصور والأسعار، تدزه لأي واحد.</p>
+        <button type="button" class="btn btn-ink" id="download-catalog">حمّل الكتالوج</button>
+      </div>
+      <div class="floor-col">
+        <h2>تواصل ويانا</h2>
+        <ul class="contact-list">
+          <li><a href="https://wa.me/9647774823205" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2 4 4.5 4.8l1.2-1.2 1.8.8-.4 1.6c-3.5.3-7.5-3.6-7.6-7l1.5-.5.8 1.8z"/></svg> واتساب <span dir="ltr">07774823205</span></a></li>
+          <li><a href="https://instagram.com/swi.cho" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg> انستغرام <span dir="ltr">@swi.cho</span></a></li>
+          <li><a href="https://web.facebook.com/profile.php?id=61565971287315" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-7.5h2.6l.4-3H14V8.7c0-.9.3-1.5 1.6-1.5h1.5V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.1H8.3v3H11V21"/></svg> فيسبوك</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="floor-copy">© <span id="year"></span> سويجو</p>
+  </footer>
+
+  <!-- صفحة المنتج -->
+  <dialog id="sheet" class="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-inner" id="sheet-body"></div>
+  </dialog>
+
+  <!-- السلة -->
+  <dialog id="cart" class="cart" aria-labelledby="cart-title">
+    <div class="cart-head">
+      <h2 id="cart-title">السلة</h2>
+      <button type="button" class="icon-btn" data-close aria-label="إغلاق السلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="cart-body" id="cart-body"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/products.js?v=20261220-8"></script>
+  <script src="js/app.js?v=20261220-8"></script>
+  <script src="js/catalog.js?v=20261220-8" defer></script>
 </body>
 </html>
