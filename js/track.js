@@ -14,7 +14,7 @@ const puck = face => `<circle class="tk-body" r="32"/><circle class="tk-rim" r="
 /* ---------- مخطط الربط ----------
    كل مجموعة تظهر من مرحلة data-from إلى data-to */
 function wiring(p){
-  const T = [['L', 112, 'c-L'], ['E', 140, 'c-E'], ['N', 168, 'c-N']];
+  const T = [['L', 112, 'c-L', 'حار'], ['E', 140, 'c-E', 'أرضي'], ['N', 168, 'c-N', 'بارد']];
   const svg = `<svg class="tk" viewBox="0 0 360 250" role="img" aria-label="مخطط تركيب وربط ${p.name}">
     <g data-from="0" data-to="3">
       <rect class="tk-hole" x="30" y="122" width="30" height="36" rx="4"/>
@@ -22,7 +22,7 @@ function wiring(p){
     </g>
     <g data-from="0" data-to="1">
       <path class="wire c-L" d="M40 146C38 176 44 194 36 214"/><path class="wire c-E" d="M46 146C46 178 54 196 52 216"/><path class="wire c-N" d="M52 146C56 174 66 192 70 212"/>
-      <text class="lbl" x="34" y="228" text-anchor="middle">L</text><text class="lbl" x="52" y="230" text-anchor="middle">E</text><text class="lbl" x="74" y="226" text-anchor="middle">N</text>
+      <text class="lbl" x="26" y="229" text-anchor="middle">حار</text><text class="lbl" x="53" y="233" text-anchor="middle">أرضي</text><text class="lbl" x="82" y="227" text-anchor="middle">بارد</text>
     </g>
     <g data-from="1" data-to="1">
       ${[150, 280].map(x => `<rect class="tk-brk" x="${x - 20}" y="118" width="40" height="44" rx="3"/><circle class="tk-screw" cx="${x - 9}" cy="140" r="4"/><circle class="tk-screw" cx="${x + 9}" cy="140" r="4"/><path class="tk-hook" d="M${x - 12} 126h24M${x - 12} 154h24"/>`).join('')}
@@ -43,8 +43,8 @@ function wiring(p){
       <path class="tk-arrow" d="M236 74V46M226 56l10-10 10 10"/><text class="lbl-ar" x="236" y="36">السهم لفوق</text>
     </g>
     <g data-from="3" data-to="3">
-      ${T.map(([n, y, c], i) => `<path class="wire ${c}" d="M${40 + i * 6} 140C${44 + i * 6} ${y} 62 ${y} 88 ${y}"/>`).join('')}
-      ${T.map(([n, y]) => `<g class="term" data-term="${n}" tabindex="0" role="button" aria-label="طرف ${n}"><circle cx="98" cy="${y}" r="9"/><text x="120" y="${y + 4}">${n}</text></g>`).join('')}
+      ${T.map(([n, y, c], i) => `<path class="wire ${c}" d="M${40 + i * 6} 140C${44 + i * 6} ${y} 58 ${y} 80 ${y}"/>`).join('')}
+      ${T.map(([n, y, , nm]) => `<g class="term" data-term="${n}" tabindex="0" role="button" aria-label="طرف ${nm}"><circle cx="90" cy="${y}" r="9"/><text x="116" y="${y + 4}">${nm}</text></g>`).join('')}
     </g>
     <g data-from="4" data-to="6"><rect class="tk-cap" x="20" y="92" width="116" height="96" rx="6"/></g>
     <g data-from="4" data-to="4"><text class="lbl-ar" x="78" y="144">الغطا</text></g>
@@ -57,7 +57,7 @@ function wiring(p){
     s('اطفي الجوزة', 'من لوحة الكهرباء، وتأكد بالمفك الفاحص إن الأسلاك ما بيها كهرباء.'),
     s('ثبّت القواعد على الحايط', 'علّم المكان، سوّيه عدل بميزان ماي، وثبّت القواعد المعدنية بالبراغي.'),
     s('علّق السكة', 'طلّع الأسلاك من فتحة السكة، خلّي السهم لفوق، واضغطها على القواعد لحد ما تثبت.'),
-    s('اربط الأسلاك الثلاثة', 'قص الأسلاك على القد، اقشطها، ركّب عليها رؤوس كبس، وشد برغي كل طرف زين: L فاز، E أرضي، N نيوترال.'),
+    s('اربط الأسلاك الثلاثة', 'قص الأسلاك على القد، اقشطها، ركّب عليها رؤوس كبس، وشد برغي كل طرف زين: الحار (L)، الأرضي (E)، البارد (N).'),
     s('سد الغطا', 'رتّب الأسلاك جوّه وركّب الغطا الجانبي حتى ما يبقى شي مكشوف.'),
     s('ركّب البلك على الشق', 'دخّل لسان البلك بالشق وفرّه 90 درجة لحد ما يثبت. جرّبها بالتجربة اللي تحت.'),
     s('شغّل الجوزة', 'اشبك جهاز وتأكد إنه يشتغل.'),

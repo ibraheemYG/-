@@ -234,14 +234,17 @@ function initShop(){
 }
 
 /* ===================== مخطط الأسلاك ===================== */
+// الاسم اللي يطلع للزبون بدل الحرف المطبوع على الجهاز
+const TERM_NAME = { 'L':'حار', 'N':'بارد', 'E':'أرضي', 'L-in':'حار', 'N-in':'بارد', 'L-Out':'خروج حار', 'N-Out':'خروج بارد' };
+const termName = (n, breaker) => { n = n.trim(); return TERM_NAME[n] || (breaker && /^L\d$/.test(n) ? 'حار ' + n.slice(1) : n); };
 const TERM_INFO = {
-  'L': 'الفاز (الطور): السلك الحار الجاي من الجوزة. لونه بالغالب بني أو أحمر.',
-  'L-in': 'دخول الفاز: السلك الحار الجاي من الجوزة.',
-  'N': 'النيوترال: السلك الراجع، لونه بالغالب أزرق. بدونه الجهاز ما يشتغل.',
-  'N-in': 'دخول النيوترال: السلك الأزرق من الجوزة أو حزمة النيوترال.',
-  'N-Out': 'نيوترال خارج للضوء.',
-  'L-Out': 'خروج الفاز للضوء: يروح للمصباح أو الثريا.',
-  'E': 'الأرضي: سلك أخضر بأصفر، للحماية.',
+  'L': 'السلك الجاي من الجوزة. لونه بالغالب بني أو أحمر.',
+  'L-in': 'السلك الحار الجاي من الجوزة.',
+  'N': 'النيوترال، السلك الراجع. لونه بالغالب أزرق، وبدونه الجهاز ما يشتغل.',
+  'N-in': 'السلك الأزرق من الجوزة أو حزمة البارد بالعلبة.',
+  'N-Out': 'السلك البارد الرايح للضوء.',
+  'L-Out': 'السلك الحار الرايح للضوء أو الثريا.',
+  'E': 'سلك أخضر بأصفر، للحماية.',
   'COM': 'المشترك مال سويجك القديم.',
   'V+': 'الموجب (+) مال التيار المستمر.',
   'V−': 'السالب (−) مال التيار المستمر.',
@@ -249,7 +252,7 @@ const TERM_INFO = {
 function termInfo(t, ctx){
   if(TERM_INFO[t]) return TERM_INFO[t];
   if(/^S\d$/.test(t)) return `من سويجك القديم: حتى يبقى السويج اليدوي يشغّل خط ${t.slice(1)}.`;
-  if(/^L\d$/.test(t)) return ctx === 'breaker' ? `الطور ${t.slice(1)} من الخط الثلاثي.` : `خروج للحمل رقم ${t.slice(1)}: يروح للضوء أو الجهاز.`;
+  if(/^L\d$/.test(t)) return ctx === 'breaker' ? `الحار رقم ${t.slice(1)} من الخط الثلاثي.` : `خروج للحمل رقم ${t.slice(1)}: يروح للضوء أو الجهاز.`;
   return '';
 }
 
@@ -272,10 +275,10 @@ function wiringSVG(p){
   else if(t === 'dc') { terms = ['V+','V−','V− ','V+ ']; buses = ['P','M']; busLbl = 'مصدر DC (بطارية / منظومة)'; loads = [{ t:'V+ ', kind:'box', lbl:'الحمل DC', ret:'V− ' }]; }
   else return null;
 
-  const W = 360, x0 = 52, x1 = 320;
+  const wide = ['mini1','relay','socket'].includes(t), W = 360, x0 = wide ? 60 : 52, x1 = wide ? 300 : 320;
   const busY = { L:28, P:28, N:50, M:50, E:72 };
   const busCls = { L:'c-L', N:'c-N', E:'c-E', P:'c-P', M:'c-M' };
-  const busName = { L:'L — الفاز', N:'N — النيوترال', E:'E — الأرضي', P:'V+ موجب', M:'V− سالب' };
+  const busName = { L:'الحار', N:'البارد', E:'الأرضي', P:'V+ موجب', M:'V− سالب' };
   const boxY = 104, tY = 118, loadY = 206, retY = 252;
   const xs = terms.map((_, i) => terms.length === 1 ? (x0 + x1) / 2 : x0 + i * (x1 - x0) / (terms.length - 1));
   const X = name => xs[terms.indexOf(name)];
@@ -307,7 +310,7 @@ function wiringSVG(p){
     }
   });
   if(needBusReturn){
-    s += `<path class="wire c-N" data-stage="load" d="M${maxRetX} ${retY}H22V${busY.N}"/><text class="lbl" x="${(22 + maxRetX) / 2}" y="${retY + 15}" text-anchor="middle">راجع النيوترال</text>`;
+    s += `<path class="wire c-N" data-stage="load" d="M${maxRetX} ${retY}H22V${busY.N}"/><text class="lbl" x="${(22 + maxRetX) / 2}" y="${retY + 15}" text-anchor="middle">راجع البارد</text>`;
   }
   // السويج القديم
   if(swGroup){
@@ -318,7 +321,7 @@ function wiringSVG(p){
   // الجهاز
   s += `<rect class="dev" x="30" y="${boxY}" width="${W - 60}" height="40" rx="8"/>`;
   terms.forEach((n, i) => {
-    s += `<g class="term" data-term="${n.trim()}" tabindex="0" role="button" aria-label="طرف ${n.trim()}"><circle cx="${xs[i]}" cy="${tY}" r="8"/><text x="${xs[i]}" y="${tY + 21}">${n.trim()}</text></g>`;
+    s += `<g class="term" data-term="${n.trim()}" tabindex="0" role="button" aria-label="طرف ${termName(n)}"><circle cx="${xs[i]}" cy="${tY}" r="8"/><text x="${xs[i]}" y="${tY + 21}">${termName(n)}</text></g>`;
   });
   const H = retY + 26;
   const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="مخطط ربط ${p.name}">${s}</svg>`;
@@ -326,8 +329,8 @@ function wiringSVG(p){
   // المراحل
   const st = [
     { tags:['L','N','E'], b:'اطفي الجوزة', d:'من لوحة الكهرباء، وتأكد إن الضوء انطفى. لا تشتغل والكهرباء واصلة.', dim:true },
-    { tags:['L'], b: t === 'dc' ? 'اربط الموجب V+' : 'اربط الفاز', d: t === 'dc' ? 'من المصدر على طرف V+ بجهة الدخول.' : 'السلك الحار من الجوزة على طرف L.' },
-    { tags:['N','E'], b: t === 'dc' ? 'اربط السالب V−' : 'اربط النيوترال', d: t === 'dc' ? 'من المصدر على طرف V− بجهة الدخول.' : 'السلك الأزرق على N.' + (t === 'socket' ? ' والأرضي على E.' : '') },
+    { tags:['L'], b: t === 'dc' ? 'اربط الموجب V+' : 'اربط الحار', d: t === 'dc' ? 'من المصدر على طرف V+ بجهة الدخول.' : 'السلك الجاي من الجوزة على طرف الحار (L).' },
+    { tags:['N','E'], b: t === 'dc' ? 'اربط السالب V−' : t === 'socket' ? 'اربط البارد والأرضي' : 'اربط البارد', d: t === 'dc' ? 'من المصدر على طرف V− بجهة الدخول.' : 'السلك الأزرق على طرف البارد (N)' + (t === 'socket' ? '، والأخضر بأصفر على الأرضي (E).' : '.') },
   ];
   if(loads.length) st.push({ tags:['load'], b: loads.length > 1 ? 'اربط خطوط الإنارة' : 'اربط خط الحمل', d: loads.length > 1 ? 'كل سلك ضوء على طرفه، بنفس ترتيب اللمسات.' : 'السلك اللي يروح للجهاز على طرف الخروج.' });
   if(swGroup) st.push({ tags:['sw'], b:'اربط سويجك القديم', d:'أسلاك السويج العادي على S (و COM إذا موجود)، حتى يبقى يشتغل باليد.' });
@@ -347,7 +350,7 @@ function loadSymbol(kind, x, y, lbl){
 function breakerSVG(p){
   const poles = { breaker1:['N','L'], breaker2:['L','N'], breaker3:['L1','L2','L3'], breaker4:['L1','L2','L3','N'] }[p.wiring];
   const W = 360, cls = { L:'c-L', N:'c-N', L1:'c-L', L2:'c-L2', L3:'c-L3' };
-  const busNames = { L:'L — الفاز', N:'N — النيوترال', L1:'L1', L2:'L2', L3:'L3' };
+  const busNames = { L:'الحار', N:'البارد', L1:'حار 1', L2:'حار 2', L3:'حار 3' };
   const order = poles.slice().sort((a, b) => (a === 'N') - (b === 'N'));
   const busY = {}; order.forEach((b, i) => busY[b] = 22 + i * 18);
   const topY = 22 + order.length * 18 + 30;
@@ -363,8 +366,8 @@ function breakerSVG(p){
   poles.forEach((n, i) => {
     s += `<path class="wire ${cls[n]}" data-stage="in" d="M${xs[i]} ${topY - 8}V${busY[n]}"/><circle class="dot ${cls[n]}" data-stage="in" cx="${xs[i]}" cy="${busY[n]}" r="3.4" style="fill:currentColor"/>`;
     s += `<path class="wire ${cls[n]}" data-stage="out" d="M${xs[i]} ${botY + 8}V${loadY - 14}"/>`;
-    s += `<g class="term" data-term="${n}" data-side="in" tabindex="0" role="button" aria-label="دخول ${n}"><circle cx="${xs[i]}" cy="${topY}" r="8"/><text x="${xs[i]}" y="${topY + 20}">${n}</text></g>`;
-    s += `<g class="term" data-term="${n}" data-side="out" tabindex="0" role="button" aria-label="خروج ${n}"><circle cx="${xs[i]}" cy="${botY}" r="8"/><text x="${xs[i]}" y="${botY - 13}">${n}</text></g>`;
+    s += `<g class="term" data-term="${n}" data-side="in" tabindex="0" role="button" aria-label="دخول ${termName(n, true)}"><circle cx="${xs[i]}" cy="${topY}" r="8"/><text x="${xs[i]}" y="${topY + 20}">${termName(n, true)}</text></g>`;
+    s += `<g class="term" data-term="${n}" data-side="out" tabindex="0" role="button" aria-label="خروج ${termName(n, true)}"><circle cx="${xs[i]}" cy="${botY}" r="8"/><text x="${xs[i]}" y="${botY - 13}">${termName(n, true)}</text></g>`;
   });
   s += `<g class="load" data-stage="out"><rect x="70" y="${loadY - 14}" width="${W - 140}" height="34" rx="6"/><text class="lbl-ar" x="${W / 2}" y="${loadY + 7}">خطوط البيت (الأحمال)</text></g>`;
   const svg = `<svg viewBox="0 0 ${W} ${loadY + 30}" role="img" aria-label="مخطط ربط ${p.name}">${s}</svg>`;
@@ -393,7 +396,7 @@ function plateFaces(p){
   const back = `<svg viewBox="0 0 200 200" aria-hidden="true"><rect x="4" y="4" width="192" height="192" rx="16" fill="#e3e7e4" stroke="#c4ccc8"/>
     <rect x="8" y="22" width="184" height="34" rx="6" fill="#cfd6d2"/>
     ${pos.map(([x, y], i) => { const bx = x; const t = tx[i + 2]; return `<circle cx="${bx}" cy="${y}" r="15" fill="none" stroke="#9aa5a0" stroke-dasharray="3 3"/><path d="M${t} 47 L${bx} ${y - 15}" stroke="#1c8ad6" stroke-width="1.2" stroke-dasharray="3 2" fill="none"/>`; }).join('')}
-    ${terms.map((t, i) => `<circle cx="${tx[i]}" cy="39" r="7" fill="#fff" stroke="#17221e"/><text x="${tx[i]}" y="70" text-anchor="middle" font-size="9" font-weight="700" fill="#17221e">${t}</text>`).join('')}
+    ${terms.map((t, i) => `<circle cx="${tx[i]}" cy="39" r="7" fill="#fff" stroke="#17221e"/><text x="${tx[i]}" y="70" text-anchor="middle" font-size="9" font-weight="700" fill="#17221e">${termName(t)}</text>`).join('')}
     <text x="100" y="186" text-anchor="middle" font-size="10" fill="#33423c">الظهر: كل طرف خلف لمسته</text></svg>`;
   return { front, back };
 }
@@ -582,10 +585,11 @@ function openProduct(id, tab){
       const n = el.dataset.term, side = el.dataset.side;
       const ctx = wiring.breaker ? 'breaker' : '';
       let txt = termInfo(n.replace(/\s/g, ''), ctx);
-      if(wiring.breaker) txt = (side === 'in' ? 'دخول (فوق): ' : 'خروج (جوّه): ') + (n === 'N' ? 'النيوترال.' : n === 'L' ? 'الفاز.' : txt);
+      if(wiring.breaker) txt = (side === 'in' ? 'دخول (فوق): ' : 'خروج (جوّه): ') + (n === 'N' ? 'السلك البارد.' : n === 'L' ? 'السلك الحار.' : txt);
       if(p.wiring === 'fan' && n === 'L1') txt = 'خروج للمروحة السقفية.';
       if(p.wiring === 'load' && n === 'L1') txt = `خروج ${p.amps >= 40 ? 'للسخان' : 'للمكيف'} — استعمل سلك يتحمّل ${p.amps} أمبير.`;
-      info.innerHTML = `<b>${n}</b> — ${txt}`;
+      const nm = termName(n, wiring.breaker);
+      info.innerHTML = `<b>${nm}</b> — ${txt}${nm !== n ? ` <span class="muted">مكتوب على الجهاز <bdi>${n}</bdi>.</span>` : ''}`;
     };
     $$('.term', wd).forEach(t => {
       t.addEventListener('click', () => pick(t));
