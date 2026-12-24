@@ -3,6 +3,7 @@
 'use strict';
 
 const { products, categories, COUPONS, DELIVERY_FEE, WHATSAPP } = window.SWICHO;
+const FX = window.SWICHO_FEATURES, TRACK = window.SWICHO_TRACK;
 const byId = Object.fromEntries(products.map(p => [p.id, p]));
 const PAINT = { glass:'var(--salon)', mini:'var(--bedroom)', breakers:'var(--stair)', power:'var(--kitchen)', more:'var(--guest)' };
 const $ = (s, r = document) => r.querySelector(s);
@@ -196,8 +197,9 @@ const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12
 function tileHTML(p){
   const sold = !inStock(p);
   const tag = sold ? '<span class="tag">نفدت الكمية</span>' : p.oldPrice ? '<span class="tag sale">خصم</span>' : '';
-  const needs = p.neutral ? '<div class="needs">يحتاج نيوترال</div>' : (p.wiring === 'plug' || p.wiring === 'bulb' || p.wiring === 'wireless') ? '<div class="needs">بدون تأسيس</div>' : '';
-  const size = ['mini1','mini2','mini3','mini4','relay','dc','plug','wireless','bulb'].includes(p.wiring) ? 's' : (p.wiring || '').startsWith('breaker') || p.wiring === 'none' ? 'm' : 'l';
+  const facts = [p.neutral ? 'يحتاج نيوترال' : ['plug','bulb','wireless'].includes(p.wiring) ? 'بدون تأسيس' : p.wiring === 'track' ? 'تنربط بالحايط' : p.wiring === 'trackplug' ? 'يتركب على السجة' : '', p.meter ? 'يقرأ الأمبير' : ''].filter(Boolean);
+  const needs = facts.length ? `<div class="needs">${facts.join(' · ')}</div>` : '';
+  const size = ['mini1','mini2','mini3','mini4','relay','dc','plug','trackplug','wireless','bulb'].includes(p.wiring) ? 's' : (p.wiring || '').startsWith('breaker') || p.wiring === 'track' ? 'm' : 'l';
   return `<article class="tile${sold ? ' sold' : ''}" data-size="${size}">
     <a class="shot" href="#p/${p.id}" tabindex="-1" aria-hidden="true">${tag}<img src="${encodeURI(p.img)}" alt="" loading="lazy"></a>
     <h4><a href="#p/${p.id}">${p.name}</a></h4>
@@ -255,6 +257,7 @@ function termInfo(t, ctx){
 function wiringSVG(p){
   const t = p.wiring;
   if(t && t.startsWith('breaker')) return breakerSVG(p);
+  if(t === 'track') return TRACK.wiring(p);
   let terms, buses = ['L','N'], loads = [], swGroup = null, ret = 'bus', busLbl = 'من الجوزة';
   const g = p.gangs || 1;
   if(t === 'glass') { terms = ['L','N', ...Array.from({length:g}, (_, i) => 'L' + (i + 1))]; loads = terms.slice(2).map(x => ({ t:x, kind:'lamp' })); }
@@ -451,18 +454,19 @@ function openProduct(id, tab){
   const cat = categories.find(c => c.id === p.cat);
   const wiring = wiringSVG(p);
   const isGlassGangs = p.wiring === 'glass';
+  const onTrack = ['track','trackplug'].includes(p.wiring), plugs = products.filter(q => q.wiring === 'trackplug');
   const faces = isGlassGangs ? plateFaces(p) : null;
   let color = p.colors?.[0] || null;
   const COLOR_HEX = { 'أبيض':'#ffffff', 'أسود':'#151515' };
 
   const noWire = {
     plug: 'ما يحتاج أي أسلاك: تشبكه بالبلك، وتشبك جهازك بيه.',
+    trackplug: 'ما يحتاج أسلاك: يتركب على السجة بس، وما ينشبك ببلك الحايط.',
     bulb: 'ما يحتاج أسلاك: تسكره بمكان المصباح العادي. خلي السويج العادي مال الضوء دائماً شغّال حتى يبقى متصل.',
     wireless: 'ما يحتاج تأسيس كهرباء: تحطّه بمكانه وتضيفه على التطبيق.',
-    none: 'هذا المنتج ما يحتاج ربط ولا تطبيق: تشبكه بالبلك وتستعمله.',
   }[p.wiring];
 
-  const tabs = [['specs','المواصفات'], ['wiring','طريقة الربط'], ['box','بالعلبة'], ...(p.wiring === 'none' ? [] : [['app','التطبيق']])];
+  const tabs = [['specs','المواصفات'], ...(FX.has(p) ? [['features','الميزات']] : []), ['wiring','طريقة الربط'], ['box','بالعلبة'], ...(onTrack ? [] : [['app','التطبيق']])];
   $('#sheet-body').innerHTML = `
     <div class="sheet-top" style="--paint:${PAINT[p.cat]}">
       <div class="sheet-bar">
@@ -489,9 +493,10 @@ function openProduct(id, tab){
     </div>
     <div class="panel" role="tabpanel" id="panel-specs" aria-labelledby="tab-specs">
       <h3>المواصفات</h3>
-      <dl class="specs">${(p.specs || []).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}<dt>الضمان</dt><dd>سنة</dd></dl>
+      <dl class="specs">${[...(p.specs || []), ...FX.specs(p)].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}<dt>الضمان</dt><dd>سنة</dd></dl>
       ${p.neutral ? `<div class="callout">هذا المنتج <b>يحتاج سلك نيوترال</b> بالعلبة. <a href="#neutral" data-close>شلون أعرف إذا عندي نيوترال؟</a></div>` : ''}
     </div>
+    ${FX.has(p) ? `<div class="panel" role="tabpanel" id="panel-features" aria-labelledby="tab-features" hidden>${FX.panel(p)}</div>` : ''}
     <div class="panel" role="tabpanel" id="panel-wiring" aria-labelledby="tab-wiring" hidden>
       ${wiring ? `
         <div class="warn" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span>اطفي الكهرباء قبل الربط. إذا مو متأكد، خلي كهربائي يركّبه${''} — عدنا تركيب ببغداد والأجور بالاتفاق.</span></div>
@@ -511,6 +516,10 @@ function openProduct(id, tab){
         <p class="muted" style="margin-top:14px;font-size:.9rem">أسماء الأطراف ممكن تختلف شوية حسب الموديل — اتبع الكتابة المطبوعة على ظهر الجهاز.</p>
         ${isGlassGangs ? `<h3>حاسبة الحمل: كم ضوء يتحمّل كل خط؟</h3><p class="muted" style="margin-bottom:12px">كل خط يتحمّل 600 واط. اختار نوع وعدد الأضواء:</p>${loadCalc(p.gangs)}` : ''}
       ` : `<p style="font-size:1.05rem">${noWire}</p>`}
+      ${onTrack ? `<h3>${p.wiring === 'track' ? 'شلون تتركب البلكات عليها' : 'شلون يتركب على السجة'}</h3>${TRACK.demoHTML(p.wiring === 'track' ? plugs : [p])}
+        ${p.wiring === 'track' ? `<p style="margin:14px 0 8px">السجة تاخذ بلكاتها الخاصة بس:</p>
+        <ul class="tk-buy">${plugs.map(q => `<li><a href="#p/${q.id}">${q.name}</a><span>${iqd(q.price)}</span><button type="button" class="btn btn-ink btn-sm" data-plug="${q.id}" aria-label="أضف ${q.name} للسلة">أضف للسلة</button></li>`).join('')}</ul>`
+        : '<p style="margin-top:14px">يحتاج سجة: <a href="#p/19/wiring">سجة 30 سم</a> أو <a href="#p/30/wiring">سجة 40 سم</a>.</p>'}` : ''}
     </div>
     <div class="panel" role="tabpanel" id="panel-box" aria-labelledby="tab-box" hidden>
       <h3>شنو يجي بالعلبة</h3>
@@ -518,7 +527,7 @@ function openProduct(id, tab){
         : `<p>محتويات العلبة لهذا المنتج نأكدها لك قبل الشحن. <a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('شنو يجي بعلبة ' + p.name + '؟')}" target="_blank" rel="noopener">اسألنا على الواتساب</a>.</p>`}
       <div class="callout">ضمان سنة على المنتج. التوصيل ${iqd(DELIVERY_FEE)} لكل المحافظات.</div>
     </div>
-    ${p.wiring === 'none' ? '' : `<div class="panel" role="tabpanel" id="panel-app" aria-labelledby="tab-app" hidden>
+    ${onTrack ? '' : `<div class="panel" role="tabpanel" id="panel-app" aria-labelledby="tab-app" hidden>
       <h3>الربط بتطبيق Smart Life</h3>
       <ol class="stages">${appSteps(p).map((s, i) => `<li><button type="button" tabindex="-1" aria-current="${i === 0 ? 'step' : 'false'}"><span class="n">${i + 1}</span><span><b>${s[0]}</b><small>${s[1]}</small></span></button></li>`).join('')}</ol>
       <div class="callout">الشرح الكامل مع الصور بقسم <a href="#pair" data-close>الربط بالتطبيق</a>.</div>
@@ -564,9 +573,10 @@ function openProduct(id, tab){
       $$('#stages button', sheet).forEach((b, k) => b.setAttribute('aria-current', k === i ? 'step' : 'false'));
       $$('[data-stage]', wd).forEach(el => el.classList.toggle('dim', st.dim ? true : !st.tags.includes(el.dataset.stage)));
       $$('.load', wd).forEach(l => l.classList.toggle('lit', !!st.lit));
+      if(wiring.track) TRACK.showStep(wd, i);
     };
     $$('#stages button', sheet).forEach(b => b.addEventListener('click', () => setStage(+b.dataset.st)));
-    setStage(wiring.stages.length - 1);
+    setStage(wiring.start ?? wiring.stages.length - 1);
     const pick = el => {
       $$('.term', wd).forEach(t => t.classList.toggle('sel', t === el));
       const n = el.dataset.term, side = el.dataset.side;
@@ -583,6 +593,9 @@ function openProduct(id, tab){
     });
   }
   if(isGlassGangs) bindLoadCalc(sheet);
+  FX.bind(sheet);
+  TRACK.bind(sheet);
+  $$('[data-plug]', sheet).forEach(b => b.addEventListener('click', () => addAndTell(b.dataset.plug)));
   if(tab && $('#tab-' + tab, sheet)) showTab(tab);
 
   if(!sheet.open){ lastFocus = document.activeElement; sheet.showModal(); }
@@ -781,6 +794,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHero();
   initPlan();
   initShop();
+  FX.initHome(products);
   initNeutral();
   initPair();
   $('#cart-open').addEventListener('click', openCart);

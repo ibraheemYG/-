@@ -69,15 +69,21 @@ window.SWICHO = (function(){
       desc:'تشبكه بالبلك وتشبك الجهاز بيه — بدون أي تأسيس.',
       specs:[['الاتصال','WiFi 2.4GHz'],['التحمّل','20 أمبير'],['التركيب','بدون أسلاك — يشتغل بالشبك'],['زر يدوي','موجود على الجانب']],
       box:null },
-    { id:'19', cat:'power', name:'سجة 30 سم', price:15000, img:'switch (19).png?v=20260504-2', wiring:'none',
-      desc:'سجة بلكات نحيفة بطول 30 سم، بيها مدخل USB و Type-C للشحن.',
-      specs:[['الطول','30 سم'],['الشحن','USB-A و USB-C']], box:null },
-    { id:'30', cat:'power', name:'سجة 40 سم', price:20000, img:'switch (19).png?v=20260504-2', wiring:'none',
-      desc:'نفس السجة بطول 40 سم لمساحة أكبر.',
-      specs:[['الطول','40 سم'],['الشحن','USB-A و USB-C']], box:null },
+    { id:'19', cat:'power', name:'سجة 30 سم', price:15000, img:'switch (19).png?v=20260504-2', wiring:'track',
+      desc:'سكة كهرباء تتثبت على الحايط، وبلكاتها الخاصة تركب على شقها وتنقلها للمكان اللي تريده. طولها 30 سم.',
+      specs:[['الطول','30 سم'],['التركيب','على الحايط بقواعد معدنية'],['الأسلاك','L و N و أرضي'],['بلكاتها','بلك تايب سي أو بلك يونفرسل']], box:null },
+    { id:'30', cat:'power', name:'سجة 40 سم', price:20000, img:'switch (19).png?v=20260504-2', wiring:'track',
+      desc:'نفس السجة بطول 40 سم، بيها مكان لبلكات أكثر.',
+      specs:[['الطول','40 سم'],['التركيب','على الحايط بقواعد معدنية'],['الأسلاك','L و N و أرضي'],['بلكاتها','بلك تايب سي أو بلك يونفرسل']], box:null },
+    { id:'31', cat:'power', name:'بلك سجة تايب سي', price:6000, img:'assets/track-usb.svg', wiring:'trackplug', trackFace:'usb',
+      desc:'بلك شحن يتركب على السجة: تشحن تلفونك مباشرة بدون راس شاحن.',
+      specs:[['الشحن','Type-C و USB-A'],['التركيب','يدخل بشق السجة وينلف حتى يثبت'],['يشتغل على','سجة 30 سم وسجة 40 سم']], box:null },
+    { id:'32', cat:'power', name:'بلك سجة يونفرسل', price:5000, img:'assets/track-uni.svg', wiring:'trackplug', trackFace:'uni',
+      desc:'بلك عادي يونفرسل يتركب على السجة، تشبك بيه أجهزتك مثل أي بلك.',
+      specs:[['النوع','يونفرسل'],['التركيب','يدخل بشق السجة وينلف حتى يثبت'],['يشتغل على','سجة 30 سم وسجة 40 سم']], box:null },
 
     // ---------- ميني سويج ----------
-    { id:'2', cat:'mini', name:'ميني سويج أحادي', price:8000, stock:'out', img:'switch (2).png', colors:['أبيض'],
+    { id:'2', cat:'mini', name:'ميني سويج أحادي', price:8000, img:'switch (2).png', colors:['أبيض'],
       gangs:1, wiring:'mini1', neutral:true,
       desc:'ينخفي داخل علبة السويج ويخلّي سويجك القديم ذكي. يبقى السويج اليدوي يشتغل.',
       specs:[['الاتصال','WiFi 2.4GHz'],['التيار','16 أمبير'],['الجهد','من 100 إلى 240 فولت'],['السويج القديم','يربط على S1 / S2'],['يحتاج نيوترال','نعم (N-in)']],
@@ -115,7 +121,7 @@ window.SWICHO = (function(){
       specs:[['الاتصال','WiFi'],['التيار','من 1 إلى 63 أمبير'],['الجهد','من 80 إلى 300 فولت'],['التركيب','سكة DIN باللوحة'],['الأطراف','N / L دخول وخروج']],
       box:null },
     { id:'17', cat:'breakers', name:'جوزة ذكية 63 أمبير مع قياس', price:20000, img:'switch (17).png', colors:['أبيض'],
-      wiring:'breaker1',
+      wiring:'breaker1', amps:63,
       desc:'تقيس الاستهلاك (واط، فولت، أمبير) وتفصل عند الحمل الزائد، وتتحكم بيها عن بُعد.',
       specs:[['الاتصال','WiFi'],['التيار','من 1 إلى 63 أمبير'],['الجهد','من 90 إلى 300 فولت'],['القياس','kWh · V · A · W'],['الحماية','حمل زائد وجهد']],
       box:null },
@@ -162,6 +168,27 @@ window.SWICHO = (function(){
       specs:[['الاتصال','WiFi + Zigbee'],['التطبيق','Smart Life / Tuya'],['تحتاجه؟','فقط لأجهزة Zigbee']],
       box:null },
   ];
+
+  // ---------- الميزات ----------
+  // modes: أوضاع الجدولة الموجودة بالمنتج | meter: يقرأ الأمبير | lock: قفل الأطفال
+  // منتج مو مذكور هنا = ما تطلع عليه أي ميزة من هذني
+  const BASIC = ['countdown', 'schedule'];
+  const ALL = [...BASIC, 'circulate', 'random', 'inching'];
+  const FEATURES = {
+    // زجاجية
+    '21':{ modes:ALL, lock:true }, '18':{ modes:ALL, lock:true }, '5':{ modes:ALL, lock:true }, '8':{ modes:ALL, lock:true },
+    '16':{ modes:BASIC, lock:true },
+    // أحمال ومقابس
+    '9':{ modes:ALL, lock:true }, '11':{ modes:ALL, lock:true },
+    '7':{ modes:ALL, lock:true, meter:true }, '12':{ modes:ALL, lock:true, meter:true },
+    // ميني سويج
+    '2':{ modes:ALL, lock:true }, '1':{ modes:ALL, lock:true }, '20':{ modes:ALL, lock:true }, '22':{ modes:ALL, lock:true },
+    '4':{ modes:ALL, lock:true }, '25':{ modes:BASIC, lock:true },
+    // جوزات
+    '28':{ modes:ALL, lock:true }, '17':{ modes:ALL, lock:true, meter:true },
+    '26':{ modes:BASIC, lock:true }, '10':{ modes:BASIC, lock:true }, '27':{ modes:BASIC, lock:true },
+  };
+  products.forEach(p => Object.assign(p, { modes:[], meter:false, lock:false }, FEATURES[p.id]));
 
   // ترتيب الحساب
   const COUPONS = { BRHM: { amount: 1000, minTotal: 25000 } };

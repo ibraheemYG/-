@@ -7,7 +7,7 @@
   <meta name="description" content="سويجات وجوزات ومقابس ذكية WiFi تشتغل مع Smart Life وأليكسا وجوجل. شوف طريقة الربط لكل منتج، شنو يجي بالعلبة، واطلب على الواتساب. ضمان سنة، توصيل لكل المحافظات.">
   <meta name="theme-color" content="#6fb5a1">
   <link rel="preload" href="assets/fonts/readex-pro-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261220-8">
+  <link rel="stylesheet" href="css/style.css?v=20261224-5">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 </head>
 <body>
@@ -21,6 +21,7 @@
     <nav class="bar-nav" aria-label="أقسام الموقع">
       <a href="#plan">خطّط بيتك</a>
       <a href="#shop">المنتجات</a>
+      <a href="#features">الميزات</a>
       <a href="#neutral">النيوترال</a>
       <a href="#pair">الربط بالتطبيق</a>
     </nav>
@@ -101,6 +102,23 @@
       <h2 class="shop-title">المنتجات</h2>
       <nav class="shop-jump" id="shop-jump" aria-label="أقسام المنتجات"></nav>
       <div id="shop-walls"></div>
+    </section>
+
+    <!-- الميزات -->
+    <section id="features" class="fx-section">
+      <div class="section-head">
+        <h2>خلّيه يشتغل وحده</h2>
+        <p>من التطبيق تجدول السويج، وتشوف كم أمبير يسحب جهازك، وتقفل اللمس عن الأطفال. جرّبها هنا قبل ما تشتري.</p>
+      </div>
+      <div class="fx-board">
+        <div class="seg fx-tabs" role="tablist" aria-label="الميزات">
+          <button type="button" role="tab" id="fx-tab-timer" aria-controls="fx-home" data-fx="timer">الجدولة</button>
+          <button type="button" role="tab" id="fx-tab-meter" aria-controls="fx-home" data-fx="meter">قراءة الأمبير</button>
+          <button type="button" role="tab" id="fx-tab-lock" aria-controls="fx-home" data-fx="lock">قفل الأطفال</button>
+        </div>
+        <div id="fx-home" role="tabpanel"></div>
+        <p class="fx-list" id="fx-list"></p>
+      </div>
     </section>
 
     <!-- النيوترال -->
@@ -217,8 +235,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/products.js?v=20261220-8"></script>
-  <script src="js/app.js?v=20261220-8"></script>
-  <script src="js/catalog.js?v=20261220-8" defer></script>
+  <script src="js/products.js?v=20261224-5"></script>
+  <script src="js/features.js?v=20261224-5"></script>
+  <script src="js/track.js?v=20261224-5"></script>
+  <script src="js/app.js?v=20261224-5"></script>
+  <script src="js/catalog.js?v=20261224-5" defer></script>
 </body>
 </html>
