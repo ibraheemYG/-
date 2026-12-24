@@ -434,17 +434,16 @@ html { scrollbar-color: var(--ink-2) var(--plaster); }
 .tk-body { fill: #fff; stroke: var(--ink); stroke-width: 1.6; }
 .tk-rim { fill: none; stroke: var(--glass-edge); stroke-width: 1.4; }
 .tk-holes { fill: var(--ink-2); }
-.tk-led { fill: var(--led); }
+.tk-glow { fill: none; stroke: var(--led); stroke-width: 3; }
 .tk-demo { background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px var(--glass-edge); padding: 14px; display: grid; gap: 12px; }
 .tk-demo svg { width: 100%; max-width: 620px; height: auto; margin-inline: auto; display: block; direction: ltr; }
 .tk-move { transform: translate(var(--x, 180px), 58px); }
 .tk-drop, .tk-turn { transition: transform .55s var(--ease); }
-.tk-tongue { fill: none; stroke: var(--led-ink); stroke-width: 1.6; stroke-dasharray: 3 2.5; }
 .tk-turn { transform: rotate(-90deg); }
 .tk-demo[data-state="out"] .tk-drop { transform: translateY(82px); }
 .tk-demo[data-state="locked"] .tk-turn { transform: none; }
-.tk-demo .tk-led { opacity: 0; transition: opacity .2s .4s; }
-.tk-demo[data-state="locked"] .tk-led { opacity: 1; }
+.tk-demo .tk-glow { opacity: 0; transition: opacity .2s .4s; }
+.tk-demo[data-state="locked"] .tk-glow { opacity: 1; }
 .tk-demo .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .tk-buy { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--glass-edge); }
 .tk-buy li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 10px 0; border-bottom: 1px solid var(--glass-edge); }

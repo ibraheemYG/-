@@ -6,7 +6,7 @@ const $$ = (s, r) => Array.from(r.querySelectorAll(s));
 
 // وجه البلك: usb = تايب سي، uni = يونفرسل
 const FACE = {
-  usb:'<rect x="-14" y="-7" width="6" height="14" rx="3"/><rect x="6" y="-8" width="9" height="16" rx="1"/>',
+  usb:'<g transform="rotate(90)"><rect x="-14" y="-7" width="6" height="14" rx="3"/><rect x="6" y="-8" width="9" height="16" rx="1"/></g>',
   uni:'<circle cy="-13" r="3.6"/><rect x="-2" y="-15" width="4" height="11" rx="1"/><rect x="-17" y="4" width="11" height="5" rx="1.5" transform="rotate(-24 -11 7)"/><circle cx="-12" cy="7" r="3.6"/><rect x="6" y="4" width="11" height="5" rx="1.5" transform="rotate(24 11 7)"/><circle cx="12" cy="7" r="3.6"/>',
 };
 const puck = face => `<circle class="tk-body" r="32"/><circle class="tk-rim" r="26"/><g class="tk-holes">${FACE[face]}</g>`;
@@ -49,8 +49,8 @@ function wiring(p){
     <g data-from="4" data-to="6"><rect class="tk-cap" x="20" y="92" width="116" height="96" rx="6"/></g>
     <g data-from="4" data-to="4"><text class="lbl-ar" x="78" y="144">الغطا</text></g>
     <g data-from="5" data-to="6"><g class="tk-puck" transform="translate(236 140)">${puck('usb')}</g></g>
-    <g data-from="5" data-to="5"><path class="tk-arrow" d="M196 116A46 46 0 0 1 264 103M264 103l-13-3M264 103l-3 13"/><text class="lbl-ar" x="236" y="80">دخّله ولفّه</text></g>
-    <g data-from="6" data-to="6"><circle class="tk-led" cx="236" cy="113" r="3.4"/><text class="lbl-ar" x="236" y="212">جاهزة للاستعمال</text></g>
+    <g data-from="5" data-to="5"><path class="tk-arrow" d="M196 116A46 46 0 0 1 264 103M264 103l-13-3M264 103l-3 13"/><text class="lbl-ar" x="236" y="80">فرّه 90°</text></g>
+    <g data-from="6" data-to="6"><circle class="tk-glow" cx="236" cy="140" r="26"/><text class="lbl-ar" x="236" y="212">جاهزة للاستعمال</text></g>
   </svg>`;
   const s = (b, d) => ({ tags:[], b, d });
   return { svg, track:true, start:3, stages:[
@@ -59,7 +59,7 @@ function wiring(p){
     s('علّق السكة', 'طلّع الأسلاك من فتحة السكة، خلّي السهم لفوق، واضغطها على القواعد لحد ما تثبت.'),
     s('اربط الأسلاك الثلاثة', 'قص الأسلاك على القد، اقشطها، ركّب عليها رؤوس كبس، وشد برغي كل طرف زين: L فاز، E أرضي، N نيوترال.'),
     s('سد الغطا', 'رتّب الأسلاك جوّه وركّب الغطا الجانبي حتى ما يبقى شي مكشوف.'),
-    s('ركّب البلك على الشق', 'دخّل لسان البلك بالشق ولفّه لحد ما يثبت. جرّبها بالتجربة اللي تحت.'),
+    s('ركّب البلك على الشق', 'دخّل لسان البلك بالشق وفرّه 90 درجة لحد ما يثبت. جرّبها بالتجربة اللي تحت.'),
     s('شغّل الجوزة', 'اشبك جهاز وتأكد إنه يشتغل.'),
   ] };
 }
@@ -72,17 +72,17 @@ function demoHTML(plugs){
     ${plugs.length > 1 ? `<div class="seg" role="group" aria-label="نوع البلك">${plugs.map((p, i) => `<button type="button" data-face="${p.trackFace}" aria-pressed="${!i}">${p.name}</button>`).join('')}</div>` : ''}
     <svg class="tk" viewBox="0 0 360 176" aria-hidden="true">
       <rect class="tk-rail" x="8" y="12" width="344" height="92" rx="6"/><path class="tk-slot" d="M24 58H336"/>
-      <g class="tk-move"><g class="tk-drop"><g class="tk-turn"><g class="tk-face">${puck(face)}</g><rect class="tk-tongue" x="-3.5" y="-21" width="7" height="42" rx="3"/></g><circle class="tk-led" cy="-27" r="3.4"/></g></g>
+      <g class="tk-move"><g class="tk-drop"><g class="tk-turn"><g class="tk-face">${puck(face)}</g></g><circle class="tk-glow" r="26"/></g></g>
     </svg>
     <label class="tk-pos"><span>مكانه على السجة</span><input type="range" min="50" max="310" value="180" dir="ltr"></label>
     <div class="fx-foot"><button type="button" class="btn btn-ink btn-sm tk-go"></button><p class="fx-say" aria-live="polite"></p></div>
-    <p class="muted fx-note">الخط المنقّط هو اللسان اللي ورا البلك. حتى تنقله أو تطلّعه، لفّه بالعكس أول.</p>
+    <p class="muted fx-note">حتى تنقله أو تطلّعه، فرّه 90 درجة بالعكس أول.</p>
   </div>`;
 }
 const STEP = {
-  out:{ next:'in', btn:'دخّله بالشق', say:'اللسان لازم يكون موازي للشق. اختار المكان وبعدين دخّله.' },
-  in:{ next:'locked', btn:'لفّه لحد ما يثبت', say:'دخل اللسان، بس بعده مو ثابت وما بيه كهرباء.' },
-  locked:{ next:'out', btn:'لفّه بالعكس وطلّعه', say:'ثبت واشتغل. هسه تكدر تشبك جهازك بيه.' },
+  out:{ next:'in', btn:'دخّله بالشق', say:'اللسان اللي ورا البلك لازم يكون موازي للشق. اختار المكان وبعدين دخّله.' },
+  in:{ next:'locked', btn:'فرّه 90 درجة', say:'دخل اللسان، بس بعده مو ثابت وما بيه كهرباء.' },
+  locked:{ next:'out', btn:'فرّه بالعكس وطلّعه', say:'ثبت واشتغلت إنارته الزرقاء. هسه تكدر تشبك جهازك بيه.' },
 };
 function bindDemo(root){
   const pos = $('input', root), go = $('.tk-go', root), say = $('.fx-say', root), mv = $('.tk-move', root);

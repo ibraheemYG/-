@@ -3,6 +3,6 @@
 <rect x="374" y="222" width="62" height="38" rx="6" fill="#8e989b"/>
 <path d="M240 70H290A165 171 0 0 1 290 412H240Z" fill="url(#s)"/>
 <circle cx="240" cy="241" r="171" fill="url(#f)" stroke="#ccd4d6" stroke-width="2"/>
-<circle cx="240" cy="241" r="146" fill="none" stroke="#c3cbce" stroke-width="3"/>
-<rect x="178" y="203" width="22" height="58" rx="11" fill="#33423c"/><rect x="264" y="196" width="38" height="72" rx="4" fill="#33423c"/><rect x="283" y="203" width="12" height="58" rx="2" fill="#f8fafb"/>
+<circle cx="240" cy="241" r="146" fill="none" stroke="#1c8ad6" stroke-opacity=".22" stroke-width="20"/><circle cx="240" cy="241" r="146" fill="none" stroke="#1c8ad6" stroke-width="7"/>
+<g transform="rotate(90 240 241)"><rect x="178" y="203" width="22" height="58" rx="11" fill="#33423c"/><rect x="264" y="196" width="38" height="72" rx="4" fill="#33423c"/><rect x="283" y="203" width="12" height="58" rx="2" fill="#f8fafb"/></g>
 </svg>
