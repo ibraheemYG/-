@@ -220,7 +220,7 @@ function bind(root){
 const has = p => !!(p.modes.length || p.meter || p.lock);
 const specs = p => [
   ...(p.modes.length ? [['الجدولة', p.modes.map(m => MODES[m].name).join(' · ')]] : []),
-  ...(p.meter ? [['قراءة الأمبير', 'موجودة، من التطبيق']] : []),
+  ...(p.meter ? [['قراءة الأمبير', p.screen ? 'موجودة، على الشاشة' : 'موجودة، من التطبيق']] : []),
   ...(p.lock ? [['قفل الأطفال', 'موجود']] : []),
 ];
 const panel = p => `

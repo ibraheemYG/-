@@ -197,9 +197,9 @@ const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12
 function tileHTML(p){
   const sold = !inStock(p);
   const tag = sold ? '<span class="tag">نفدت الكمية</span>' : p.oldPrice ? '<span class="tag sale">خصم</span>' : '';
-  const facts = [p.neutral ? 'يحتاج نيوترال' : ['plug','bulb','wireless'].includes(p.wiring) ? 'بدون تأسيس' : p.wiring === 'track' ? 'تنربط بالحايط' : p.wiring === 'trackplug' ? 'يتركب على السجة' : '', p.meter ? 'يقرأ الأمبير' : ''].filter(Boolean);
+  const facts = [p.neutral ? 'يحتاج نيوترال' : ['plug','bulb','wireless'].includes(p.wiring) ? 'بدون تأسيس' : p.wiring === 'track' ? 'تنربط بالحايط' : p.wiring === 'trackplug' ? 'يتركب على السجة' : p.wiring === 'thermostat' ? 'بطاريات وتايب سي' : p.leakage ? 'حماية إيرث لكج' : '', p.meter ? 'يقرأ الأمبير' : ''].filter(Boolean);
   const needs = facts.length ? `<div class="needs">${facts.join(' · ')}</div>` : '';
-  const size = ['mini1','mini2','mini3','mini4','relay','dc','plug','trackplug','wireless','bulb'].includes(p.wiring) ? 's' : (p.wiring || '').startsWith('breaker') || p.wiring === 'track' ? 'm' : 'l';
+  const size = ['mini1','mini2','mini3','mini4','relay','dc','plug','trackplug','wireless','bulb','thermostat'].includes(p.wiring) ? 's' : (p.wiring || '').startsWith('breaker') || p.wiring === 'track' ? 'm' : 'l';
   return `<article class="tile${sold ? ' sold' : ''}" data-size="${size}">
     <a class="shot" href="#p/${p.id}" tabindex="-1" aria-hidden="true">${tag}<img src="${encodeURI(p.img)}" alt="" loading="lazy"></a>
     <h4><a href="#p/${p.id}">${p.name}</a></h4>
@@ -374,9 +374,9 @@ function breakerSVG(p){
   const stages = [
     { tags:['in','out'], b:'اطفي الرئيسي', d:'الجوزة الذكية تنربط باللوحة؛ لازم تفصل الكهرباء الرئيسية أول.', dim:true },
     { tags:['in'], b:'اربط الدخول من فوق', d:'الأسلاك الجاية من العدّاد أو الخط الرئيسي على الأطراف العليا، كل طرف حسب حرفه.' },
-    { tags:['out'], b:'اربط الخروج من جوّه', d:'أسلاك خطوط البيت على الأطراف السفلى.' },
+    { tags:['out'], b:'اربط الخروج من جوّه', d:'أسلاك خطوط البيت على الأطراف السفلى.' + (p.leakage ? ' بارد الخط لازم يطلع من الجوزة نفسها وما ينخلط ويا بارد خط ثاني، وإلا تفصل.' : '') },
     { tags:['in','out'], b:'ركّبها على السكة', d:'تتثبت على سكة DIN باللوحة مثل أي جوزة عادية.' },
-    { tags:['in','out'], b:'شغّل واربطها بالتطبيق', d:'بعدها تطفي وتشغّل الخط وتجدوله من التلفون.', lit:true },
+    { tags:['in','out'], b:'شغّل واربطها بالتطبيق', d: p.modes.length ? 'بعدها تطفي وتشغّل الخط وتجدوله من التلفون.' : 'بعدها تطفي وتشغّل الخط من التلفون.', lit:true },
   ];
   return { svg, stages, breaker:true };
 }
@@ -467,6 +467,7 @@ function openProduct(id, tab){
     trackplug: 'ما يحتاج أسلاك: يتركب على السجة بس، وما ينشبك ببلك الحايط.',
     bulb: 'ما يحتاج أسلاك: تسكره بمكان المصباح العادي. خلي السويج العادي مال الضوء دائماً شغّال حتى يبقى متصل.',
     wireless: 'ما يحتاج تأسيس كهرباء: تحطّه بمكانه وتضيفه على التطبيق.',
+    thermostat: `الثرموستات نفسه ياخذ كهربته من البطاريات أو كيبل التايب سي. أما ربطه بجهازك فيختلف حسب نوع الجهاز، <a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('هلا، أريد أركّب الثرموستات الذكي، جهازي هو: ')}" target="_blank" rel="noopener">اكتبلنا نوع جهازك على الواتساب</a> قبل ما تشتري.`,
   }[p.wiring];
 
   const tabs = [['specs','المواصفات'], ...(FX.has(p) ? [['features','الميزات']] : []), ['wiring','طريقة الربط'], ['box','بالعلبة'], ...(onTrack ? [] : [['app','التطبيق']])];
@@ -609,6 +610,8 @@ function openProduct(id, tab){
 }
 function appSteps(p){
   const press = p.wiring === 'bulb' ? 'طفّي وشغّل المصباح من السويج العادي 3 مرات لحد ما يرمش بسرعة (الطريقة الشائعة).'
+    : p.leakage ? 'دوس مطوّل على زر CONNECTING لحد ما ضوء WIFI يرمش بسرعة.'
+    : p.wiring === 'thermostat' ? 'خليه بوضع الاقتران حسب الدليل اللي وياه، لحد ما علامة الواي فاي بالشاشة ترمش.'
     : p.wiring?.startsWith('breaker') ? 'دوس على زر الجوزة لمدة 5 ثواني تقريباً لحد ما ضوء الواي فاي يرمش بسرعة.'
     : p.cat === 'more' ? 'دوس على زر الجهاز (أو زر إعادة الضبط) 5 ثواني لحد ما الضوء يرمش بسرعة.'
     : 'دوس على اللمسة أو زر الجهاز 5 إلى 6 ثواني لحد ما الضوء الأزرق يرمش بسرعة.';

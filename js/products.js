@@ -125,6 +125,11 @@ window.SWICHO = (function(){
       desc:'تقيس الاستهلاك (واط، فولت، أمبير) وتفصل عند الحمل الزائد، وتتحكم بيها عن بُعد.',
       specs:[['الاتصال','WiFi'],['التيار','من 1 إلى 63 أمبير'],['الجهد','من 90 إلى 300 فولت'],['القياس','kWh · V · A · W'],['الحماية','حمل زائد وجهد']],
       box:null },
+    { id:'33', cat:'breakers', name:'جوزة ذكية 63 أمبير إيرث لكج', price:30000, img:'assets/breaker-leakage.webp', colors:['أبيض'],
+      wiring:'breaker1', amps:63, leakage:true, screen:true,
+      desc:'تفصل الخط إذا صار تسريب كهرباء (إيرث لكج)، وشاشتها تعرض الفولت والأمبير والاستهلاك. تطفيها وتشغّلها من التلفون.',
+      specs:[['الاتصال','WiFi'],['التطبيق','Smart Life / Tuya'],['التيار','63 أمبير'],['الحماية','إيرث لكج · جهد عالي · جهد واطي'],['فصل الجهد العالي','ينضبط من 230 إلى 300 فولت'],['فصل الجهد الواطي','ينضبط من 110 إلى 210 فولت'],['الشاشة','V · A · kWh · mA (التسريب)'],['الأطراف','حار وبارد، دخول وخروج']],
+      box:null },
     { id:'26', cat:'breakers', name:'جوزة ذكية ثنائية 32 أمبير', price:45000, img:'switch (26).png', colors:['أبيض'],
       wiring:'breaker2',
       desc:'جوزة قطبين تفصل الحار والبارد سوا، مع تحكم عن بُعد وحماية من الحمل الزائد.',
@@ -157,6 +162,11 @@ window.SWICHO = (function(){
       desc:'قطعتين على الباب والإطار: أول ما ينفتح الباب يوصلك إشعار، وتكدر تربطه بتشغيل ضوء.',
       specs:[['الاتصال','WiFi 2.4GHz'],['يكشف','فتح وغلق الباب أو الشباك'],['الأتمتة','يشغّل أجهزة ثانية تلقائياً']],
       box:null },
+    { id:'34', cat:'more', name:'ثرموستات ذكي', price:35000, img:'assets/thermostat.webp', colors:['أسود'],
+      wiring:'thermostat',
+      desc:'يعرض حرارة الغرفة والحرارة اللي تريدها على شاشة وحدة، وتغيّرها من الأزرار أو من التلفون.',
+      specs:[['الاتصال','WiFi'],['التطبيق','Smart Life'],['الطاقة','بطاريات + كيبل تايب سي'],['الشاشة','حرارة الغرفة · الحرارة المطلوبة · الساعة'],['الأزرار','تشغيل · رفع وتنزيل الحرارة · الوقت · القائمة']],
+      box:null },
     { id:'15', cat:'more', name:'ريموت IR', price:10000, img:'switch (15).png', colors:['أسود'],
       wiring:'wireless',
       desc:'يحوّل التلفون لريموت للمكيف والتلفزيون والرسيفر — الأجهزة اللي بيها ريموت عادي.',
@@ -185,7 +195,7 @@ window.SWICHO = (function(){
     '2':{ modes:ALL, lock:true }, '1':{ modes:ALL, lock:true }, '20':{ modes:ALL, lock:true }, '22':{ modes:ALL, lock:true },
     '4':{ modes:ALL, lock:true }, '25':{ modes:BASIC, lock:true },
     // جوزات
-    '28':{ modes:ALL, lock:true }, '17':{ modes:ALL, lock:true, meter:true },
+    '28':{ modes:ALL, lock:true }, '17':{ modes:ALL, lock:true, meter:true }, '33':{ meter:true },
     '26':{ modes:BASIC, lock:true }, '10':{ modes:BASIC, lock:true }, '27':{ modes:BASIC, lock:true },
   };
   products.forEach(p => Object.assign(p, { modes:[], meter:false, lock:false }, FEATURES[p.id]));
