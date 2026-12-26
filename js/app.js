@@ -197,7 +197,7 @@ const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12
 function tileHTML(p){
   const sold = !inStock(p);
   const tag = sold ? '<span class="tag">نفدت الكمية</span>' : p.oldPrice ? '<span class="tag sale">خصم</span>' : '';
-  const facts = [p.neutral ? 'يحتاج نيوترال' : ['plug','bulb','wireless'].includes(p.wiring) ? 'بدون تأسيس' : p.wiring === 'track' ? 'تنربط بالحايط' : p.wiring === 'trackplug' ? 'يتركب على السجة' : p.wiring === 'thermostat' ? 'للتبريد المركزي أو التدفئة' : p.leakage ? 'حماية إيرث لكج' : p.wiring === 'rfremote' ? 'للسويجات اللي تدعم الريموت' : '', products.some(q => q.parent === p.id) ? 'WiFi أو زكبي أو ويا ريموت' : '', p.meter ? 'يقرأ الأمبير' : ''].filter(Boolean);
+  const facts = [p.neutral ? 'يحتاج نيوترال' : ['plug','bulb','wireless'].includes(p.wiring) ? 'بدون تأسيس' : p.wiring === 'track' ? 'تنربط بالحايط' : p.wiring === 'trackplug' ? 'يتركب على السجة' : p.wiring === 'thermostat' ? 'للتبريد المركزي أو التدفئة' : p.leakage ? 'حماية إيرث لكج' : p.wiring === 'rfremote' ? 'للسويجات اللي تدعم الريموت' : p.wiring === 'motionlight' ? 'يشتغل بالحركة، بدون تطبيق' : '', products.some(q => q.parent === p.id) ? 'WiFi أو زكبي أو ويا ريموت' : '', p.meter ? 'يقرأ الأمبير' : ''].filter(Boolean);
   const needs = facts.length ? `<div class="needs">${facts.join(' · ')}</div>` : '';
   const size = ['mini1','mini2','mini3','mini4','relay','dc','plug','trackplug','wireless','rfremote','bulb','thermostat'].includes(p.wiring) ? 's' : (p.wiring || '').startsWith('breaker') || p.wiring === 'track' ? 'm' : 'l';
   return `<article class="tile${sold ? ' sold' : ''}" data-size="${size}">
@@ -266,6 +266,7 @@ function wiringSVG(p){
   if(t === 'glass') { terms = ['L','N', ...Array.from({length:g}, (_, i) => 'L' + (i + 1))]; loads = terms.slice(2).map(x => ({ t:x, kind:'lamp' })); }
   else if(t === 'fan') { terms = ['L','N','L1']; loads = [{ t:'L1', kind:'fan', lbl:'المروحة' }]; }
   else if(t === 'load') { terms = ['L','N','L1']; loads = [{ t:'L1', kind:'box', lbl: p.amps >= 40 ? 'السخان' : 'المكيف' }]; }
+  else if(t === 'motionlight') { terms = ['N','L']; }
   else if(t === 'socket') { terms = ['L','N','E']; buses = ['L','N','E']; }
   else if(t === 'mini1') { terms = ['L-Out','L-in','N-in','N-Out','S1','S2']; loads = [{ t:'L-Out', kind:'lamp', ret:'N-Out' }]; swGroup = ['S1','S2']; }
   else if(t === 'mini2') { terms = ['L1','L2','L-in','N-in','S2','S1']; loads = [{ t:'L1', kind:'lamp' }, { t:'L2', kind:'lamp' }]; swGroup = ['S2','S1']; }
@@ -275,7 +276,7 @@ function wiringSVG(p){
   else if(t === 'dc') { terms = ['V+','V−','V− ','V+ ']; buses = ['P','M']; busLbl = 'مصدر DC (بطارية / منظومة)'; loads = [{ t:'V+ ', kind:'box', lbl:'الحمل DC', ret:'V− ' }]; }
   else return null;
 
-  const wide = ['mini1','relay','socket'].includes(t), W = 360, x0 = wide ? 60 : 52, x1 = wide ? 300 : 320;
+  const wide = ['mini1','relay','socket','motionlight'].includes(t), W = 360, x0 = wide ? 60 : 52, x1 = wide ? 300 : 320;
   const busY = { L:28, P:28, N:50, M:50, E:72 };
   const busCls = { L:'c-L', N:'c-N', E:'c-E', P:'c-P', M:'c-M' };
   const busName = { L:'الحار', N:'البارد', E:'الأرضي', P:'V+ موجب', M:'V− سالب' };
@@ -324,7 +325,7 @@ function wiringSVG(p){
   terms.forEach((n, i) => {
     s += `<g class="term" data-term="${n.trim()}" tabindex="0" role="button" aria-label="طرف ${termName(n)}">${hit(xs[i], tY - 18, Math.min(48, gap), 50)}<circle cx="${xs[i]}" cy="${tY}" r="8"/><text x="${xs[i]}" y="${tY + 21}">${termName(n)}</text></g>`;
   });
-  const H = retY + 26;
+  const H = loads.length || swGroup ? retY + 26 : tY + 44;
   const svg = `<svg class="${gap < 30 ? 'tight' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="مخطط ربط ${p.name}">${s}</svg>`;
 
   // المراحل
@@ -335,8 +336,9 @@ function wiringSVG(p){
   ];
   if(loads.length) st.push({ tags:['load'], b: loads.length > 1 ? 'اربط خطوط الإنارة' : 'اربط خط الحمل', d: loads.length > 1 ? 'كل سلك ضوء على طرفه، بنفس ترتيب اللمسات.' : 'السلك اللي يروح للجهاز على طرف الخروج.' });
   if(swGroup) st.push({ tags:['sw'], b:'اربط سويجك القديم', d:'أسلاك السويج العادي على S (و COM إذا موجود)، حتى يبقى يشتغل باليد.' });
-  st.push({ tags:['L','N','E','load','sw'], b: t.startsWith('mini') || t === 'relay' || t === 'dc' ? 'ثبّت الوحدة' : 'ثبّت الإطار والواجهة', d: t.startsWith('mini') ? 'دخّل الوحدة ببوكس الحايط ورا السويج.' : t === 'glass' || t === 'fan' || t === 'load' || t === 'socket' ? 'الإطار المعدني بالبراغي على بوكس الحايط، وبعدين ركّب الواجهة الزجاجية.' : 'ثبّتها بمكان جاف وبعيد عن الحرارة.' });
-  st.push({ tags:['L','N','E','load','sw'], b:'شغّل الجوزة واربطه بالتطبيق', d:'الضوء الأزرق يرمش — كمّل من قسم «التطبيق».', lit:true });
+  if(t === 'motionlight') st.push({ tags:['L','N'], b:'اختار الوقت وشدة الإضاءة', d:'من المفتاحين الصغار على جنب الجهاز، قبل ما تثبّته بالحايط.' });
+  st.push({ tags:['L','N','E','load','sw'], b: t.startsWith('mini') || t === 'relay' || t === 'dc' ? 'ثبّت الوحدة' : 'ثبّت الإطار والواجهة', d: t.startsWith('mini') ? 'دخّل الوحدة ببوكس الحايط ورا السويج.' : t === 'glass' || t === 'fan' || t === 'load' || t === 'socket' || t === 'motionlight' ? 'الإطار المعدني بالبراغي على بوكس الحايط، وبعدين ركّب الواجهة الزجاجية.' : 'ثبّتها بمكان جاف وبعيد عن الحرارة.' });
+  st.push({ tags:['L','N','E','load','sw'], b: t === 'motionlight' ? 'شغّل الجوزة وجرّبه' : 'شغّل الجوزة واربطه بالتطبيق', d: t === 'motionlight' ? 'امشي كدامه، لازم ضوءه يشتغل وحده.' : 'الضوء الأزرق يرمش — كمّل من قسم «التطبيق».', lit:true });
   return { svg, stages: st };
 }
 
@@ -465,7 +467,7 @@ function openProduct(id, tab){
   const wiring = wiringSVG(p);
   const isGlassGangs = p.wiring === 'glass';
   const onTrack = ['track','trackplug'].includes(p.wiring), plugs = products.filter(q => q.wiring === 'trackplug');
-  const noApp = onTrack || p.wiring === 'rfremote';
+  const noApp = onTrack || ['rfremote','motionlight'].includes(p.wiring);
   const faces = isGlassGangs ? plateFaces(p) : null;
   let color = p.colors?.[0] || null;
   const COLOR_HEX = { 'أبيض':'#ffffff', 'أسود':'#151515', 'ذهبي':'#cfa95c', 'رصاصي':'#8a8e93' };
