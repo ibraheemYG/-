@@ -179,7 +179,7 @@ window.SWICHO = (function(){
       desc:'بوابة لأجهزة زكبي. سويجاتنا نوع زكبي تحتاجه حتى تتصل، ومنتجات الـ WiFi ما تحتاجه.',
       specs:[['الاتصال','WiFi + Zigbee'],['التطبيق','Smart Life / Tuya'],['تحتاجه؟','فقط لأجهزة زكبي']],
       box:['روتر زكبي', 'كيبل تايب سي'], boxNote:'راس الشاحن ما يجي وياه.' },
-    { id:'35', cat:'more', name:'ريموت RF480', price:5000, img:'assets/remote-rf.svg', wiring:'rfremote',
+    { id:'35', cat:'more', name:'ريموت RF433', price:5000, img:'assets/remote-rf.svg', wiring:'rfremote',
       desc:'ريموت للسويجات الزجاجية اللي تدعم الريموت: تشغّل وتطفي الضوء بدون ما تفتح التلفون. الصورة توضيحية.',
       specs:[['يشتغل ويا','سويجات سويجو اللي تدعم الريموت']],
       box:null },
@@ -198,8 +198,8 @@ window.SWICHO = (function(){
         addon:{ id:'6', label:'أضف روتر زكبي وياه' }, typeNote:'يتصل عن طريق <a href="#p/6">روتر زكبي</a>، وبدونه ما يشتغل من التطبيق.',
         boxNote:'روتر زكبي ينباع وحده.' },
       { ...p, id:'r' + id, parent:id, type:'WiFi + ريموت', rf:true, name:p.name + ' يدعم الريموت', colors:['أبيض'],
-        specs:[...kind(p.specs, 'WiFi 2.4GHz + ريموت'), ['الريموت', 'RF480، ينباع وحده'], ['اللون', 'أبيض']],
-        addon:{ id:'35', label:'ويا ريموت RF480', on:true }, typeNote:'تتحكم بيه من التطبيق ومن الريموت.',
+        specs:[...kind(p.specs, 'WiFi 2.4GHz + ريموت'), ['الريموت', 'RF433، ينباع وحده'], ['اللون', 'أبيض']],
+        addon:{ id:'35', label:'ويا ريموت RF433', on:true }, typeNote:'تتحكم بيه من التطبيق ومن الريموت.',
         boxNote:'الريموت ينباع وحده.' },
     ];
   };

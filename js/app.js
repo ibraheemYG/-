@@ -549,7 +549,7 @@ function openProduct(id, tab){
     ${noApp ? '' : `<div class="panel" role="tabpanel" id="panel-app" aria-labelledby="tab-app" hidden>
       <h3>الربط بتطبيق Smart Life</h3>
       <ol class="stages">${appSteps(p).map((s, i) => `<li><button type="button" tabindex="-1" aria-current="${i === 0 ? 'step' : 'false'}"><span class="n">${i + 1}</span><span><b>${s[0]}</b><small>${s[1]}</small></span></button></li>`).join('')}</ol>
-      ${p.rf ? `<div class="callout">إذا احتاجيت مساعدة بربط الريموت، <a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('هلا، شلون أربط ريموت RF480 بالسويج؟')}" target="_blank" rel="noopener">راسلنا على الواتساب</a>.</div>` : ''}
+      ${p.rf ? `<div class="callout">إذا احتاجيت مساعدة بربط الريموت، <a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('هلا، شلون أربط ريموت RF433 بالسويج؟')}" target="_blank" rel="noopener">راسلنا على الواتساب</a>.</div>` : ''}
       <div class="callout">الشرح الكامل مع الصور بقسم <a href="#pair" data-close>الربط بالتطبيق</a>.</div>
     </div>`}
   `;
