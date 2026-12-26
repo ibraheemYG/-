@@ -1,0 +1,42 @@
+/* زينة أعياد الميلاد — تنحمّل من js/xmas.js بالموسم فقط */
+.xmas-garland { position: absolute; top: 0; inset-inline: 0; width: 100%; height: 70px; pointer-events: none; z-index: 0; overflow: visible; direction: ltr; }
+.fir { fill: none; stroke-width: 1.7; stroke-linecap: round; }
+.fir-d { stroke: #17402f; }
+.fir-l { stroke: #2f6b4d; }
+
+.xb .glass { fill: var(--off); stroke: rgba(23, 34, 30, .35); stroke-width: .8; transition: fill .3s var(--ease) calc(var(--i) * 18ms); }
+.xb .halo { opacity: 0; transition: opacity .5s var(--ease) calc(var(--i) * 18ms); }
+.xb.on .glass { fill: var(--lit-c); }
+.xb.on .halo { opacity: .7; }
+.xb-red { --off: #7d3a34; --lit-c: #ff5a47; }
+.xb-gold { --off: #8a7440; --lit-c: #ffcf55; }
+.xb-ivory { --off: #a5a494; --lit-c: #fff4d6; }
+
+.hero[data-xmas-full] .xb .halo { animation: xmas-glow 2.8s ease-in-out calc(var(--i) * -.47s) infinite; }
+.hero[data-xmas-away] .xb .halo { animation-play-state: paused; }
+@keyframes xmas-glow { 0%, 100% { opacity: .45; } 50% { opacity: .95; } }
+
+/* بالموبايل على رف يم السويج، وبالحاسبة واكفة على الأرض */
+.xmas-tree { grid-area: stage; align-self: end; justify-self: end; margin-bottom: 46px; position: relative; z-index: 1; width: min(calc((100% - min(52vw, 240px)) / 2 - 8px), 92px); pointer-events: none; }
+.xmas-tree svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 8px 7px rgba(14, 24, 20, .32)); }
+:is(.xmas-tree, .xmas-plan) .leaf-d { fill: #17402f; }
+:is(.xmas-tree, .xmas-plan) .leaf-m { fill: #20523c; }
+:is(.xmas-tree, .xmas-plan) .leaf-l { fill: #2b664a; }
+:is(.xmas-tree, .xmas-plan) .trunk { fill: #5b4331; }
+:is(.xmas-tree, .xmas-plan) .pot { fill: #b4483a; }
+.xmas-tree .gift { fill: #f3ead6; }
+.xmas-tree .ribbon { fill: none; stroke: #b4483a; stroke-width: 2.6; }
+.xmas-tree .shelf { fill: #e9e6df; }
+.xmas-tree .star { fill: #a08a4e; transition: fill .4s var(--ease) .35s, filter .6s var(--ease) .35s; }
+.hero[data-xmas-full] .xmas-tree .star { fill: #ffd766; filter: drop-shadow(0 1px 6px rgba(255, 215, 102, .9)); }
+@media (min-width: 900px) {
+  .xmas-tree { grid-area: auto; align-self: auto; justify-self: auto; position: absolute; left: clamp(8px, 1.6vw, 56px); bottom: 10px; margin: 0; width: clamp(104px, 12vw, 190px); }
+  .xmas-tree .shelf { display: none; }
+}
+.xmas-plan { pointer-events: none; }
+.xmas-plan .halo { display: none; }
+/* التلميح يبقى حتى تظهر التهنئة بمكانه */
+.xmas .hero[data-touched] .hero-hint { opacity: 1; }
+.hero[data-xmas-full] .hero-hint { background: var(--glass); font-weight: 600; }
+.xmas-plan .star { fill: #e0a92e; }
+.xmas .floor { position: relative; }
