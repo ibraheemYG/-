@@ -536,7 +536,7 @@ function openProduct(id, tab){
           <ol class="stages" id="stages">${wiring.stages.map((s, i) => `<li><button type="button" data-st="${i}"><span class="n">${i + 1}</span><span><b>${s.b}</b><small>${s.d}</small></span></button></li>`).join('')}</ol>
         </div>
         <p class="muted" style="margin-top:14px;font-size:.9rem">أسماء الأطراف ممكن تختلف شوية حسب الموديل — اتبع الكتابة المطبوعة على ظهر الجهاز.</p>
-        ${isGlassGangs && !(p.zigbee && p.gangs > 1) ? `<h3>حاسبة الحمل: كم ضوء يتحمّل كل خط؟</h3><p class="muted" style="margin-bottom:12px">كل خط يتحمّل ${p.watts || 600} واط. اختار نوع وعدد الأضواء:</p>${loadCalc(p.gangs, p.watts || 600)}` : ''}
+        ${isGlassGangs ? `<h3>حاسبة الحمل: كم ضوء يتحمّل كل خط؟</h3><p class="muted" style="margin-bottom:12px">كل خط يتحمّل ${p.watts || 600} واط. اختار نوع وعدد الأضواء:</p>${loadCalc(p.gangs, p.watts || 600)}` : ''}
       ` : `<p style="font-size:1.05rem">${noWire}</p>`}
       ${onTrack ? `<h3>${p.wiring === 'track' ? 'شلون تتركب البلكات عليها' : 'شلون يتركب على السجة'}</h3>${TRACK.demoHTML(p.wiring === 'track' ? plugs : [p])}
         ${p.wiring === 'track' ? `<p style="margin:14px 0 8px">السجة تاخذ بلكاتها الخاصة بس:</p>

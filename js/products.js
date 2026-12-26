@@ -200,7 +200,7 @@ window.SWICHO = (function(){
     return [
       { ...p, id:'z' + id, parent:id, type:'زكبي', zigbee:true, name:p.name + ' زكبي', price:p.oldPrice || p.price, oldPrice:undefined, colors:['أبيض'],
         watts:1000,
-        specs:[...kind(p.specs, 'Zigbee').map(r => r[0] === 'أقصى حمل' ? ['أقصى حمل', '1000 واط'] : r), ['يحتاج روتر زكبي', 'نعم'], ['اللون', 'أبيض']],
+        specs:[...kind(p.specs, 'Zigbee').map(r => r[0] === 'أقصى حمل' ? ['أقصى حمل', r[1].replace('600', '1000')] : r), ['يحتاج روتر زكبي', 'نعم'], ['اللون', 'أبيض']],
         addon:{ id:'6', label:'أضف روتر زكبي وياه' }, typeNote:'يتصل عن طريق <a href="#p/6">روتر زكبي</a>، وبدونه ما يشتغل من التطبيق.',
         boxNote:'روتر زكبي ينباع وحده.' },
       { ...p, id:'r' + id, parent:id, type:'WiFi + ريموت', rf:true, name:p.name + ' يدعم الريموت', price:p.oldPrice || p.price, oldPrice:undefined, colors:FOUR,
