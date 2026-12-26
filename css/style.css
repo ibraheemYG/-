@@ -564,7 +564,8 @@ dialog[open] { animation: rise .45s var(--ease); }
 .sheet-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
 .colors { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
 .colors span { font-size: .9rem; color: var(--ink-soft); margin-inline-end: 4px; }
-.swatch { width: 36px; height: 36px; border-radius: 50%; border: 0; box-shadow: inset 0 0 0 1px rgba(23, 34, 30, .25); }
+.swatch::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; }
+.swatch { position: relative; width: 36px; height: 36px; border-radius: 50%; border: 0; box-shadow: inset 0 0 0 1px rgba(23, 34, 30, .25); }
 .swatch[aria-checked="true"] { box-shadow: inset 0 0 0 1px rgba(23, 34, 30, .25), 0 0 0 3px var(--paint), 0 0 0 5px var(--led); }
 .qty { display: inline-flex; align-items: center; background: var(--glass); border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--glass-edge); }
 .qty button { width: 44px; height: 48px; border: 0; background: transparent; font-size: 1.3rem; }
@@ -581,6 +582,7 @@ dialog[open] { animation: rise .45s var(--ease); }
 .tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
 .panel { padding: 24px var(--gutter) 40px; }
 .panel[hidden] { display: none; }
+@media (max-width: 479px) { .tabs { gap: 2px; } .tabs button { padding: 0 clamp(7px, 2.4vw, 12px); font-size: .95rem; } }
 @media (min-width: 900px) { .panel, .tabs { padding-inline: 36px; } }
 .panel h3 { font-family: var(--text); font-size: 1.15rem; font-weight: 700; margin: 0 0 10px; }
 .panel h3:not(:first-child) { margin-top: 28px; }
@@ -615,13 +617,15 @@ dialog[open] { animation: rise .45s var(--ease); }
 .wd .dot { stroke: none; }
 .wd .dev { fill: var(--glass); stroke: var(--ink); stroke-width: 1.6; }
 .wd .term circle { fill: #fff; stroke: var(--ink); stroke-width: 1.6; }
-.wd .term text { font: 600 10px var(--text); fill: var(--ink); text-anchor: middle; direction: ltr; }
+.wd .term .hit { fill: transparent; stroke: none; pointer-events: all; }
+.wd .tight .term text { font-size: 10.5px; }
+.wd .term text { font: 600 11.5px var(--text); fill: var(--ink); text-anchor: middle; direction: ltr; }
 .wd .term { cursor: pointer; }
 .wd .term:hover circle, .wd .term.sel circle { fill: var(--led); stroke: var(--led); }
-.wd .lbl { font: 500 10.5px var(--text); fill: var(--ink-2); }
-.wd .lbl-ar { font: 600 11px var(--text); fill: var(--ink); text-anchor: middle; }
+.wd .lbl { font: 500 12px var(--text); fill: var(--ink-2); }
+.wd .lbl-ar { font: 600 12px var(--text); fill: var(--ink); text-anchor: middle; }
 .wd .load circle, .wd .load rect { fill: #fff; stroke: var(--ink); stroke-width: 1.6; }
-.wd .load path { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.wd .load path:not(.wire) { fill: none; stroke: var(--ink); stroke-width: 1.4; }
 .wd .load.lit circle { fill: #fff3cf; }
 .wd [data-stage].dim { opacity: .14; }
 .wd .wire.hl { stroke-width: 5; }
@@ -638,6 +642,11 @@ dialog[open] { animation: rise .45s var(--ease); }
 .warn { display: flex; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #fbe9e4; color: #6b2416; font-size: .95rem; }
 .warn svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
 @media (min-width: 900px) { .wd-wrap { grid-template-columns: 1.2fr 1fr; align-items: start; } }
+/* التلفون بالعرض: المخطط يم الخطوات وما يطلع أطول من الشاشة */
+@media (max-width: 899px) and (min-width: 560px) and (orientation: landscape) and (max-height: 520px) {
+  .wd-wrap { grid-template-columns: 1.1fr 1fr; align-items: start; }
+  .wd svg { height: calc(100vh - 160px); min-height: 190px; }
+}
 
 /* حاسبة الحمل */
 .load-calc { display: grid; gap: 10px; }
@@ -645,7 +654,7 @@ dialog[open] { animation: rise .45s var(--ease); }
 .load-row .lname { font-weight: 600; }
 .load-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .load-ctl select { min-height: 40px; border-radius: 10px; border: 1px solid var(--glass-edge); background: var(--glass); padding: 0 8px; }
-.load-ctl .qty button { width: 38px; height: 40px; }
+.load-ctl .qty button { width: 44px; height: 44px; }
 .meter { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; }
 .meter .digits { font-weight: 700; min-width: 7.5ch; direction: ltr; text-align: left; font-size: 1.05rem; }
 .meter .digits span { display: inline-block; transition: transform .25s var(--ease); }

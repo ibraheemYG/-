@@ -281,6 +281,7 @@ function wiringSVG(p){
   const busName = { L:'الحار', N:'البارد', E:'الأرضي', P:'V+ موجب', M:'V− سالب' };
   const boxY = 104, tY = 118, loadY = 206, retY = 252;
   const xs = terms.map((_, i) => terms.length === 1 ? (x0 + x1) / 2 : x0 + i * (x1 - x0) / (terms.length - 1));
+  const gap = (x1 - x0) / (terms.length - 1), tight = gap < 40;
   const X = name => xs[terms.indexOf(name)];
   const upMap = { 'L':'L','L-in':'L','N':'N','N-in':'N','E':'E','V+':'P','V−':'M' };
   let s = '';
@@ -300,7 +301,7 @@ function wiringSVG(p){
   loads.forEach((ld, k) => {
     const x = X(ld.t);
     s += `<path class="wire c-O" data-stage="load" d="M${x} ${tY + 8}V${loadY - 15}"/>`;
-    s += loadSymbol(ld.kind, x, loadY, ld.lbl || (ld.kind === 'lamp' ? `ضوء ${k + 1}` : ''));
+    s += loadSymbol(ld.kind, x, loadY, ld.lbl || (ld.kind === 'lamp' ? (tight ? `${k + 1}` : `ضوء ${k + 1}`) : ''), tight);
     if(ld.ret && ld.ret !== 'bus'){
       const rx = X(ld.ret);
       s += `<path class="wire c-N" data-stage="load" d="M${x} ${loadY + 15}V${retY}H${rx}V${tY + 8}"/>`;
@@ -316,15 +317,15 @@ function wiringSVG(p){
   if(swGroup){
     const sx = swGroup.map(X), a = Math.min(...sx) - 16, b = Math.max(...sx) + 16;
     swGroup.forEach(n => { s += `<path class="wire c-S" data-stage="sw" d="M${X(n)} ${tY + 8}V${loadY - 12}"/>`; });
-    s += `<g data-stage="sw"><rect x="${a}" y="${loadY - 12}" width="${b - a}" height="32" rx="6" fill="#fff" stroke="#9a7d1c" stroke-dasharray="4 3"/><text class="lbl-ar" x="${(a + b) / 2}" y="${loadY + 8}">سويجك القديم</text></g>`;
+    s += `<g data-stage="sw"><rect x="${a}" y="${loadY - 12}" width="${b - a}" height="32" rx="6" fill="#fff" stroke="#9a7d1c" stroke-dasharray="4 3"/><text class="lbl-ar" x="${(a + b) / 2}" y="${loadY + 8}"${b - a < 90 ? ' style="font-size:10.5px"' : ''}>سويجك القديم</text></g>`;
   }
   // الجهاز
   s += `<rect class="dev" x="30" y="${boxY}" width="${W - 60}" height="40" rx="8"/>`;
   terms.forEach((n, i) => {
-    s += `<g class="term" data-term="${n.trim()}" tabindex="0" role="button" aria-label="طرف ${termName(n)}"><circle cx="${xs[i]}" cy="${tY}" r="8"/><text x="${xs[i]}" y="${tY + 21}">${termName(n)}</text></g>`;
+    s += `<g class="term" data-term="${n.trim()}" tabindex="0" role="button" aria-label="طرف ${termName(n)}">${hit(xs[i], tY - 18, Math.min(48, gap), 50)}<circle cx="${xs[i]}" cy="${tY}" r="8"/><text x="${xs[i]}" y="${tY + 21}">${termName(n)}</text></g>`;
   });
   const H = retY + 26;
-  const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="مخطط ربط ${p.name}">${s}</svg>`;
+  const svg = `<svg class="${gap < 30 ? 'tight' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="مخطط ربط ${p.name}">${s}</svg>`;
 
   // المراحل
   const st = [
@@ -339,12 +340,15 @@ function wiringSVG(p){
   return { svg, stages: st };
 }
 
-function loadSymbol(kind, x, y, lbl){
+// مساحة لمس أوسع من الدائرة حتى تنضغط بالإصبع
+const hit = (x, y, w, h) => `<rect class="hit" x="${x - w / 2}" y="${y}" width="${w}" height="${h}"/>`;
+
+function loadSymbol(kind, x, y, lbl, tight){
   let g = '';
-  if(kind === 'lamp') g = `<circle cx="${x}" cy="${y}" r="14"/><path d="M${x - 9} ${y - 9}L${x + 9} ${y + 9}M${x + 9} ${y - 9}L${x - 9} ${y + 9}"/>`;
+  if(kind === 'lamp'){ const r = tight ? 11 : 14, d = r * .66; g = `${tight ? `<path class="wire c-O" d="M${x} ${y - 15}V${y - r}"/><path class="wire c-N" d="M${x} ${y + r}V${y + 15}"/>` : ''}<circle cx="${x}" cy="${y}" r="${r}"/><path d="M${x - d} ${y - d}L${x + d} ${y + d}M${x + d} ${y - d}L${x - d} ${y + d}"/>`; }
   else if(kind === 'fan') g = `<circle cx="${x}" cy="${y}" r="14"/><path d="M${x} ${y}c0-7 6-9 8-6M${x} ${y}c-6 3-11-1-9-4M${x} ${y}c5 4 3 10 0 10"/>`;
-  else g = `<rect x="${x - 22}" y="${y - 14}" width="44" height="28" rx="5"/>`;
-  return `<g class="load" data-stage="load">${g}<text class="lbl-ar" x="${kind === 'box' ? x : x + 17}" y="${kind === 'box' ? y + 4 : y + 28}" style="font-size:9.5px">${lbl || ''}</text></g>`;
+  else g = `<rect x="${x - 29}" y="${y - 15}" width="58" height="30" rx="5"/>`;
+  return `<g class="load" data-stage="load">${g}<text class="lbl-ar" x="${kind === 'box' ? x : kind === 'fan' ? x - 25 : x + (tight ? 9 : 19)}" y="${kind === 'box' ? y + 4 : y + 29}" style="font-size:10.5px">${lbl || ''}</text></g>`;
 }
 
 function breakerSVG(p){
@@ -366,8 +370,8 @@ function breakerSVG(p){
   poles.forEach((n, i) => {
     s += `<path class="wire ${cls[n]}" data-stage="in" d="M${xs[i]} ${topY - 8}V${busY[n]}"/><circle class="dot ${cls[n]}" data-stage="in" cx="${xs[i]}" cy="${busY[n]}" r="3.4" style="fill:currentColor"/>`;
     s += `<path class="wire ${cls[n]}" data-stage="out" d="M${xs[i]} ${botY + 8}V${loadY - 14}"/>`;
-    s += `<g class="term" data-term="${n}" data-side="in" tabindex="0" role="button" aria-label="دخول ${termName(n, true)}"><circle cx="${xs[i]}" cy="${topY}" r="8"/><text x="${xs[i]}" y="${topY + 20}">${termName(n, true)}</text></g>`;
-    s += `<g class="term" data-term="${n}" data-side="out" tabindex="0" role="button" aria-label="خروج ${termName(n, true)}"><circle cx="${xs[i]}" cy="${botY}" r="8"/><text x="${xs[i]}" y="${botY - 13}">${termName(n, true)}</text></g>`;
+    s += `<g class="term" data-term="${n}" data-side="in" tabindex="0" role="button" aria-label="دخول ${termName(n, true)}">${hit(xs[i], topY - 16, 40, 44)}<circle cx="${xs[i]}" cy="${topY}" r="8"/><text x="${xs[i]}" y="${topY + 20}">${termName(n, true)}</text></g>`;
+    s += `<g class="term" data-term="${n}" data-side="out" tabindex="0" role="button" aria-label="خروج ${termName(n, true)}">${hit(xs[i], botY - 28, 40, 44)}<circle cx="${xs[i]}" cy="${botY}" r="8"/><text x="${xs[i]}" y="${botY - 13}">${termName(n, true)}</text></g>`;
   });
   s += `<g class="load" data-stage="out"><rect x="70" y="${loadY - 14}" width="${W - 140}" height="34" rx="6"/><text class="lbl-ar" x="${W / 2}" y="${loadY + 7}">خطوط البيت (الأحمال)</text></g>`;
   const svg = `<svg viewBox="0 0 ${W} ${loadY + 30}" role="img" aria-label="مخطط ربط ${p.name}">${s}</svg>`;
@@ -542,6 +546,8 @@ function openProduct(id, tab){
   const tabBtns = $$('[role="tab"]', sheet);
   const showTab = k => {
     tabBtns.forEach(b => { const on = b.id === 'tab-' + k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+    const bar = $('.tabs', sheet), a = $('#tab-' + k, sheet).getBoundingClientRect(), r = bar.getBoundingClientRect();
+    bar.scrollLeft += a.left < r.left + 12 ? a.left - r.left - 12 : a.right > r.right - 12 ? a.right - r.right + 12 : 0;
     $$('.panel', sheet).forEach(pn => pn.hidden = pn.id !== 'panel-' + k);
   };
   tabBtns.forEach((b, i) => {

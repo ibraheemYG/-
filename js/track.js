@@ -44,7 +44,7 @@ function wiring(p){
     </g>
     <g data-from="3" data-to="3">
       ${T.map(([n, y, c], i) => `<path class="wire ${c}" d="M${40 + i * 6} 140C${44 + i * 6} ${y} 58 ${y} 80 ${y}"/>`).join('')}
-      ${T.map(([n, y, , nm]) => `<g class="term" data-term="${n}" tabindex="0" role="button" aria-label="طرف ${nm}"><circle cx="90" cy="${y}" r="9"/><text x="116" y="${y + 4}">${nm}</text></g>`).join('')}
+      ${T.map(([n, y, , nm]) => `<g class="term" data-term="${n}" tabindex="0" role="button" aria-label="طرف ${nm}"><rect class="hit" x="74" y="${y - 14}" width="62" height="28"/><circle cx="90" cy="${y}" r="9"/><text x="116" y="${y + 4}">${nm}</text></g>`).join('')}
     </g>
     <g data-from="4" data-to="6"><rect class="tk-cap" x="20" y="92" width="116" height="96" rx="6"/></g>
     <g data-from="4" data-to="4"><text class="lbl-ar" x="78" y="144">الغطا</text></g>
