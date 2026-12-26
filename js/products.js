@@ -16,6 +16,8 @@ window.SWICHO = (function(){
     ['المساعد الصوتي', 'أليكسا و Google Home'],
   ];
 
+  const FOUR = ['أبيض', 'أسود', 'ذهبي', 'رصاصي'];
+
   const categories = [
     { id: 'glass',    name: 'سويجات زجاجية', hint: 'تبدّل السويج القديم بنفس مكانه' },
     { id: 'mini',     name: 'ميني سويج',     hint: 'وحدة تنخفي خلف سويجك القديم' },
@@ -26,19 +28,19 @@ window.SWICHO = (function(){
 
   const products = [
     // ---------- سويجات زجاجية ----------
-    { id:'21', cat:'glass', name:'سويج أحادي', price:15000, img:'switch (21).png', colors:['أبيض','أسود'],
+    { id:'21', cat:'glass', name:'سويج أحادي', price:15000, img:'switch (21).png', colors:FOUR,
       gangs:1, wiring:'glass', neutral:true,
       desc:'لمسة وحدة تشغّل ضوء غرفة أو ممر. يبدّل السويج العادي بنفس مكانه.',
       specs:GLASS_SPECS(1), box:GLASS_BOX },
-    { id:'18', cat:'glass', name:'سويج ثنائي', price:17000, img:'switch (18).png', colors:['أبيض','أسود'],
+    { id:'18', cat:'glass', name:'سويج ثنائي', price:17000, img:'switch (18).png', colors:FOUR,
       gangs:2, wiring:'glass', neutral:true,
       desc:'لمستين لخطّين إنارة منفصلين، مثل ضوء السقف وضوء الجدار.',
       specs:GLASS_SPECS(2), box:GLASS_BOX },
-    { id:'5', cat:'glass', name:'سويج ثلاثي', price:20000, img:'switch (5).png', colors:['أبيض'],
+    { id:'5', cat:'glass', name:'سويج ثلاثي', price:20000, img:'switch (5).png', colors:FOUR,
       gangs:3, wiring:'glass', neutral:true,
       desc:'ثلاث دوائر إنارة من مكان واحد — مناسب للصالة والهول.',
       specs:GLASS_SPECS(3), box:GLASS_BOX },
-    { id:'8', cat:'glass', name:'سويج رباعي', price:22000, oldPrice:25000, img:'switch (8).png', colors:['أبيض'],
+    { id:'8', cat:'glass', name:'سويج رباعي', price:22000, oldPrice:25000, img:'switch (8).png', colors:FOUR,
       gangs:4, wiring:'glass', neutral:true,
       desc:'أربع دوائر إنارة بواجهة وحدة، للغرف الكبيرة والاستقبال.',
       specs:GLASS_SPECS(4), box:GLASS_BOX },
@@ -59,7 +61,7 @@ window.SWICHO = (function(){
       desc:'للمكيّف السبلت: تشغيل وفصل مباشر من التلفون.',
       specs:[['الاتصال','WiFi 2.4GHz'],['التحمّل','20 أمبير'],['يحتاج نيوترال','نعم'],['مناسب لـ','المكيّف السبلت'],['الواجهة','زجاج مقسّى، لمس']],
       box:GLASS_BOX },
-    { id:'7', cat:'power', name:'مقبس سويج 13 أمبير', price:20000, img:'switch (7).png', colors:['أبيض'],
+    { id:'7', cat:'power', name:'مقبس سويج 13 أمبير', price:20000, img:'switch (7).png', colors:FOUR,
       gangs:1, wiring:'socket', amps:13, neutral:true,
       desc:'بلك جداري ذكي بواجهة زجاجية: تطفي وتشغّل اللي مشبوك بيه من التطبيق.',
       specs:[['الاتصال','WiFi 2.4GHz'],['التحمّل','13 أمبير'],['الأسلاك','حار وبارد وأرضي'],['الواجهة','زجاج مقسّى']],
@@ -165,19 +167,46 @@ window.SWICHO = (function(){
     { id:'34', cat:'more', name:'ثرموستات ذكي', price:35000, img:'assets/thermostat.webp', colors:['أسود'],
       wiring:'thermostat',
       desc:'للتبريد المركزي أو التدفئة: يعرض حرارة الغرفة والحرارة اللي تريدها، وتغيّرها من الأزرار أو من التلفون.',
-      specs:[['الاتصال','WiFi'],['التطبيق','Smart Life'],['مناسب لـ','التبريد المركزي أو التدفئة'],['الطاقة','بطاريات + كيبل تايب سي'],['الشاشة','حرارة الغرفة · الحرارة المطلوبة · الساعة'],['الأزرار','تشغيل · رفع وتنزيل الحرارة · الوقت · القائمة']],
-      box:null },
+      specs:[['الاتصال','WiFi'],['التطبيق','Smart Life'],['مناسب لـ','التبريد المركزي أو التدفئة'],['الطاقة','بطاريات أو كيبل تايب سي'],['الشاشة','حرارة الغرفة · الحرارة المطلوبة · الساعة'],['الأزرار','تشغيل · رفع وتنزيل الحرارة · الوقت · القائمة']],
+      box:['الثرموستات', 'كيبل تايب سي'], boxNote:'البطاريات وراس الشاحن ما يجون وياه.' },
     { id:'15', cat:'more', name:'ريموت IR', price:10000, img:'switch (15).png', colors:['أسود'],
       wiring:'wireless',
       desc:'يحوّل التلفون لريموت للمكيف والتلفزيون والرسيفر — الأجهزة اللي بيها ريموت عادي.',
       specs:[['الاتصال','WiFi 2.4GHz'],['يتحكم بـ','الأجهزة اللي تشتغل بريموت أشعة'],['المساعد الصوتي','أليكسا و Google Home']],
-      box:null },
+      box:['ريموت IR', 'كيبل تايب سي'], boxNote:'راس الشاحن ما يجي وياه.' },
     { id:'6', cat:'more', name:'روتر زكبي (Hub)', price:20000, img:'switch (6).png', colors:['أبيض'],
       wiring:'wireless',
-      desc:'بوابة لأجهزة Zigbee. منتجات سويجو كلها WiFi وما تحتاجه — تحتاجه بس إذا عندك أجهزة Zigbee.',
-      specs:[['الاتصال','WiFi + Zigbee'],['التطبيق','Smart Life / Tuya'],['تحتاجه؟','فقط لأجهزة Zigbee']],
+      desc:'بوابة لأجهزة زكبي. سويجاتنا نوع زكبي تحتاجه حتى تتصل، ومنتجات الـ WiFi ما تحتاجه.',
+      specs:[['الاتصال','WiFi + Zigbee'],['التطبيق','Smart Life / Tuya'],['تحتاجه؟','فقط لأجهزة زكبي']],
+      box:['روتر زكبي', 'كيبل تايب سي'], boxNote:'راس الشاحن ما يجي وياه.' },
+    { id:'35', cat:'more', name:'ريموت RF480', price:5000, img:'assets/remote-rf.svg', wiring:'rfremote',
+      desc:'ريموت للسويجات الزجاجية اللي تدعم الريموت: تشغّل وتطفي الضوء بدون ما تفتح التلفون. الصورة توضيحية.',
+      specs:[['يشتغل ويا','سويجات سويجو اللي تدعم الريموت']],
       box:null },
   ];
+
+  // ---------- أنواع السويجات الزجاجية ----------
+  // نفس السويج بنوع ثاني (زكبي / WiFi يدعم الريموت). ما تطلع كبطاقات منفصلة، تنختار من صفحة السويج.
+  // addon: قطعة تنضاف وياه للسلة | on: مختارة من البداية
+  const kind = (specs, link) => specs.map(r => r[0] === 'الاتصال' ? ['الاتصال', link] : r);
+  const variants = id => {
+    const p = products.find(x => x.id === id);
+    p.type = 'WiFi';
+    return [
+      { ...p, id:'z' + id, parent:id, type:'زكبي', zigbee:true, name:p.name + ' زكبي', price:p.oldPrice || p.price, oldPrice:undefined, colors:['أبيض'],
+        specs:[...kind(p.specs, 'Zigbee'), ['يحتاج روتر زكبي', 'نعم'], ['اللون', 'أبيض']],
+        addon:{ id:'6', label:'أضف روتر زكبي وياه' }, typeNote:'يتصل عن طريق <a href="#p/6">روتر زكبي</a>، وبدونه ما يشتغل من التطبيق.',
+        boxNote:'روتر زكبي ينباع وحده.' },
+      { ...p, id:'r' + id, parent:id, type:'WiFi + ريموت', rf:true, name:p.name + ' يدعم الريموت', colors:['أبيض'],
+        specs:[...kind(p.specs, 'WiFi 2.4GHz + ريموت'), ['الريموت', 'RF480، ينباع وحده'], ['اللون', 'أبيض']],
+        addon:{ id:'35', label:'ويا ريموت RF480', on:true }, typeNote:'تتحكم بيه من التطبيق ومن الريموت.',
+        boxNote:'الريموت ينباع وحده.' },
+    ];
+  };
+  ['21', '18', '5', '8'].forEach(id => {
+    const v = variants(id);
+    products.splice(products.findIndex(x => x.id === id) + 1, 0, ...v);
+  });
 
   // ---------- الميزات ----------
   // modes: أوضاع الجدولة الموجودة بالمنتج | meter: يقرأ الأمبير | lock: قفل الأطفال
@@ -198,7 +227,7 @@ window.SWICHO = (function(){
     '28':{ modes:ALL, lock:true }, '17':{ modes:ALL, lock:true, meter:true }, '33':{ meter:true },
     '26':{ modes:BASIC, lock:true }, '10':{ modes:BASIC, lock:true }, '27':{ modes:BASIC, lock:true },
   };
-  products.forEach(p => Object.assign(p, { modes:[], meter:false, lock:false }, FEATURES[p.id]));
+  products.forEach(p => Object.assign(p, { modes:[], meter:false, lock:false }, FEATURES[p.rf ? p.parent : p.id]));
 
   // ترتيب الحساب
   const COUPONS = { BRHM: { amount: 1000, minTotal: 25000 } };

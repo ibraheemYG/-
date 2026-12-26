@@ -197,9 +197,9 @@ const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12
 function tileHTML(p){
   const sold = !inStock(p);
   const tag = sold ? '<span class="tag">نفدت الكمية</span>' : p.oldPrice ? '<span class="tag sale">خصم</span>' : '';
-  const facts = [p.neutral ? 'يحتاج نيوترال' : ['plug','bulb','wireless'].includes(p.wiring) ? 'بدون تأسيس' : p.wiring === 'track' ? 'تنربط بالحايط' : p.wiring === 'trackplug' ? 'يتركب على السجة' : p.wiring === 'thermostat' ? 'للتبريد المركزي أو التدفئة' : p.leakage ? 'حماية إيرث لكج' : '', p.meter ? 'يقرأ الأمبير' : ''].filter(Boolean);
+  const facts = [p.neutral ? 'يحتاج نيوترال' : ['plug','bulb','wireless'].includes(p.wiring) ? 'بدون تأسيس' : p.wiring === 'track' ? 'تنربط بالحايط' : p.wiring === 'trackplug' ? 'يتركب على السجة' : p.wiring === 'thermostat' ? 'للتبريد المركزي أو التدفئة' : p.leakage ? 'حماية إيرث لكج' : p.wiring === 'rfremote' ? 'للسويجات اللي تدعم الريموت' : '', products.some(q => q.parent === p.id) ? 'WiFi أو زكبي أو ويا ريموت' : '', p.meter ? 'يقرأ الأمبير' : ''].filter(Boolean);
   const needs = facts.length ? `<div class="needs">${facts.join(' · ')}</div>` : '';
-  const size = ['mini1','mini2','mini3','mini4','relay','dc','plug','trackplug','wireless','bulb','thermostat'].includes(p.wiring) ? 's' : (p.wiring || '').startsWith('breaker') || p.wiring === 'track' ? 'm' : 'l';
+  const size = ['mini1','mini2','mini3','mini4','relay','dc','plug','trackplug','wireless','rfremote','bulb','thermostat'].includes(p.wiring) ? 's' : (p.wiring || '').startsWith('breaker') || p.wiring === 'track' ? 'm' : 'l';
   return `<article class="tile${sold ? ' sold' : ''}" data-size="${size}">
     <a class="shot" href="#p/${p.id}" tabindex="-1" aria-hidden="true">${tag}<img src="${encodeURI(p.img)}" alt="" loading="lazy"></a>
     <h4><a href="#p/${p.id}">${p.name}</a></h4>
@@ -213,7 +213,7 @@ function tileHTML(p){
 function initShop(){
   const walls = $('#shop-walls'), jump = $('#shop-jump');
   walls.innerHTML = categories.map(c => {
-    const list = products.filter(p => p.cat === c.id).sort((a, b) => inStock(b) - inStock(a));
+    const list = products.filter(p => p.cat === c.id && !p.parent).sort((a, b) => inStock(b) - inStock(a));
     const cw = list.length === 6 ? 3 : list.length === 5 ? 5 : 4;
     return `<section style="--cols-wide:${cw}" class="wall cat-wall wall--${{glass:'salon',mini:'bedroom',breakers:'stair',power:'kitchen',more:'guest'}[c.id]}" id="cat-${c.id}" aria-labelledby="h-${c.id}">
       <header><h3 id="h-${c.id}">${c.name}</h3><p>${c.hint} · ${list.length} منتجات</p></header>
@@ -442,6 +442,9 @@ function bindLoadCalc(root){
 
 /* محتويات العلبة */
 const BOX_ICON = {
+  'كيبل': '<svg viewBox="0 0 40 40"><rect x="5" y="9" width="9" height="13" rx="2"/><path d="M7.5 9V5M11.5 9V5M9.5 22v5a7 7 0 0 0 14 0V15a4 4 0 0 1 8 0v7"/><rect x="28" y="22" width="7" height="11" rx="2"/></svg>',
+  'الثرموستات': '<svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="4"/><rect x="11" y="11" width="18" height="12" rx="1.5"/><path d="M13 28.5h2M19 28.5h2M25 28.5h2"/></svg>',
+  'ريموت': '<svg viewBox="0 0 40 40"><path d="M5 23c0-6 7-9 15-9s15 3 15 9-7 8-15 8-15-2-15-8z"/><path d="M14 9a9 9 0 0 1 12 0"/></svg>',
   'السويج': '<svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="4"/><circle cx="20" cy="20" r="5"/></svg>',
   'إطار': '<svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="2"/><rect x="12" y="12" width="16" height="16"/><circle cx="9" cy="20" r="1.4"/><circle cx="31" cy="20" r="1.4"/></svg>',
   'براغي': '<svg viewBox="0 0 40 40"><path d="M12 8h8M16 8v22l-2 3M26 12h8M30 12v20l-2 3"/><path d="M14 13h4M14 18h4M14 23h4M28 17h4M28 22h4M28 27h4"/></svg>',
@@ -462,19 +465,24 @@ function openProduct(id, tab){
   const wiring = wiringSVG(p);
   const isGlassGangs = p.wiring === 'glass';
   const onTrack = ['track','trackplug'].includes(p.wiring), plugs = products.filter(q => q.wiring === 'trackplug');
+  const noApp = onTrack || p.wiring === 'rfremote';
   const faces = isGlassGangs ? plateFaces(p) : null;
   let color = p.colors?.[0] || null;
-  const COLOR_HEX = { 'أبيض':'#ffffff', 'أسود':'#151515' };
+  const COLOR_HEX = { 'أبيض':'#ffffff', 'أسود':'#151515', 'ذهبي':'#cfa95c', 'رصاصي':'#8a8e93' };
+
+  const root = p.parent || p.id, types = products.filter(q => q.id === root || q.parent === root);
+  const extra = p.addon && !sold && inStock(byId[p.addon.id]) ? byId[p.addon.id] : null;
 
   const noWire = {
     plug: 'ما يحتاج أي أسلاك: تشبكه بالبلك، وتشبك جهازك بيه.',
     trackplug: 'ما يحتاج أسلاك: يتركب على السجة بس، وما ينشبك ببلك الحايط.',
     bulb: 'ما يحتاج أسلاك: تسكره بمكان المصباح العادي. خلي السويج العادي مال الضوء دائماً شغّال حتى يبقى متصل.',
+    rfremote: `ما يحتاج أسلاك. يشتغل ويا السويجات اللي تدعم الريموت: ${products.filter(q => q.rf).map(q => `<a href="#p/${q.id}">${byId[q.parent].name}</a>`).join('، ')}.`,
     wireless: 'ما يحتاج تأسيس كهرباء: تحطّه بمكانه وتضيفه على التطبيق.',
     thermostat: `الثرموستات نفسه ياخذ كهربته من البطاريات أو كيبل التايب سي. أما ربطه بالتبريد المركزي أو التدفئة فيختلف حسب نوع الجهاز، <a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('هلا، أريد أركّب الثرموستات الذكي، جهازي هو: ')}" target="_blank" rel="noopener">اكتبلنا نوع جهازك على الواتساب</a> قبل ما تشتري.`,
   }[p.wiring];
 
-  const tabs = [['specs','المواصفات'], ...(FX.has(p) ? [['features','الميزات']] : []), ['wiring','طريقة الربط'], ['box','بالعلبة'], ...(onTrack ? [] : [['app','التطبيق']])];
+  const tabs = [['specs','المواصفات'], ...(FX.has(p) ? [['features','الميزات']] : []), ['wiring','طريقة الربط'], ['box','بالعلبة'], ...(noApp ? [] : [['app','التطبيق']])];
   $('#sheet-body').innerHTML = `
     <div class="sheet-top" style="--paint:${PAINT[p.cat]}">
       <div class="sheet-bar">
@@ -486,9 +494,12 @@ function openProduct(id, tab){
         <div class="sheet-info">
           <h2 id="sheet-title">${p.name}</h2>
           <p class="desc">${p.desc}</p>
-          ${p.colors?.length > 1 ? `<div class="colors" role="radiogroup" aria-label="اللون"><span>اللون:</span>${p.colors.map((c, i) => `<button type="button" class="swatch" role="radio" aria-checked="${i === 0}" aria-label="${c}" data-color="${c}" style="background:${COLOR_HEX[c] || '#ccc'}"></button>`).join('')}</div>` : ''}
+          ${types.length > 1 ? `<div class="types" role="group" aria-label="نوع السويج">${types.map(q => `<a href="#p/${q.id}" data-type="${q.id}"${q === p ? ' aria-current="true"' : ''}>${q.type}</a>`).join('')}</div>${p.typeNote ? `<p class="type-note">${p.typeNote}</p>` : ''}` : ''}
+          ${p.colors?.length > 1 ? `<div class="colors" role="radiogroup" aria-label="اللون"><span>اللون: <b id="color-name">${p.colors[0]}</b></span>${p.colors.map((c, i) => `<button type="button" class="swatch" role="radio" aria-checked="${i === 0}" aria-label="${c}" data-color="${c}" style="background:${COLOR_HEX[c] || '#ccc'}"></button>`).join('')}</div>` : ''}
           <div class="sheet-price">${p.oldPrice ? `<del>${fmt(p.oldPrice)}</del>` : ''}${iqd(p.price)}</div>
           ${sold ? '<p class="stock-note">نفدت الكمية حالياً — راسلنا على الواتساب حتى نبلّغك أول ما يوصل.</p>' : `
+          ${extra ? `<label class="addon"><input type="checkbox" id="addon"${p.addon.on ? ' checked' : ''}><span>${p.addon.label}</span><b>+${iqd(extra.price)}</b></label>
+          <p class="addon-sum">المجموع: <b id="sheet-total"></b></p>` : ''}
           <div class="sheet-buy">
             <div class="qty"><button type="button" data-q="-1" aria-label="إنقاص">−</button><output id="sheet-qty">1</output><button type="button" data-q="1" aria-label="زيادة">+</button></div>
             <button type="button" class="btn btn-ink" id="sheet-add">أضف للسلة</button>
@@ -531,13 +542,14 @@ function openProduct(id, tab){
     </div>
     <div class="panel" role="tabpanel" id="panel-box" aria-labelledby="tab-box" hidden>
       <h3>شنو يجي بعلبة المنتج</h3>
-      ${p.box ? `<ul class="box-list">${p.box.map(b => `<li>${boxIcon(b)}<span>${b}</span></li>`).join('')}</ul>`
+      ${p.box ? `<ul class="box-list">${p.box.map(b => `<li>${boxIcon(b)}<span>${b}</span></li>`).join('')}</ul>${p.boxNote ? `<p style="margin-top:12px">${p.boxNote}</p>` : ''}`
         : `<p>محتويات العلبة لهذا المنتج نأكدها لك قبل الشحن. <a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('شنو يجي بعلبة ' + p.name + '؟')}" target="_blank" rel="noopener">اسألنا على الواتساب</a>.</p>`}
       <div class="callout">ضمان سنة على المنتج. التوصيل ${iqd(DELIVERY_FEE)} لكل المحافظات.</div>
     </div>
-    ${onTrack ? '' : `<div class="panel" role="tabpanel" id="panel-app" aria-labelledby="tab-app" hidden>
+    ${noApp ? '' : `<div class="panel" role="tabpanel" id="panel-app" aria-labelledby="tab-app" hidden>
       <h3>الربط بتطبيق Smart Life</h3>
       <ol class="stages">${appSteps(p).map((s, i) => `<li><button type="button" tabindex="-1" aria-current="${i === 0 ? 'step' : 'false'}"><span class="n">${i + 1}</span><span><b>${s[0]}</b><small>${s[1]}</small></span></button></li>`).join('')}</ol>
+      ${p.rf ? `<div class="callout">إذا احتاجيت مساعدة بربط الريموت، <a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('هلا، شلون أربط ريموت RF480 بالسويج؟')}" target="_blank" rel="noopener">راسلنا على الواتساب</a>.</div>` : ''}
       <div class="callout">الشرح الكامل مع الصور بقسم <a href="#pair" data-close>الربط بالتطبيق</a>.</div>
     </div>`}
   `;
@@ -561,11 +573,26 @@ function openProduct(id, tab){
   // الشراء
   if(!sold){
     let q = 1;
-    $$('[data-q]', sheet).forEach(b => b.addEventListener('click', () => { q = Math.max(1, Math.min(99, q + +b.dataset.q)); $('#sheet-qty').value = q; $('#sheet-qty').textContent = q; }));
-    $('#sheet-add').addEventListener('click', () => { addAndTell(p.id, q, color); });
+    $$('[data-q]', sheet).forEach(b => b.addEventListener('click', () => { q = Math.max(1, Math.min(99, q + +b.dataset.q)); $('#sheet-qty').value = q; $('#sheet-qty').textContent = q; total(); }));
+    const box = $('#addon');
+    const total = () => { if(box) $('#sheet-total').textContent = iqd(p.price * q + (box.checked ? extra.price : 0)); };
+    box?.addEventListener('change', total); total();
+    $('#sheet-add').addEventListener('click', () => {
+      addAndTell(p.id, q, color);
+      if(box?.checked){ Cart.add(extra.id, 1, extra.colors?.[0] || null); toast(`انضاف ${p.name}${q > 1 ? ` × ${q}` : ''} و${extra.name}`); }
+    });
   }
   $$('.swatch', sheet).forEach(s => s.addEventListener('click', () => {
-    color = s.dataset.color; $$('.swatch', sheet).forEach(x => x.setAttribute('aria-checked', String(x === s)));
+    color = s.dataset.color; $('#color-name').textContent = color; $$('.swatch', sheet).forEach(x => x.setAttribute('aria-checked', String(x === s)));
+  }));
+
+  // النوع: يبدّل السويج بنفس الصفحة
+  $$('[data-type]', sheet).forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const top = sheet.scrollTop;
+    history.replaceState(null, '', a.getAttribute('href'));
+    openProduct(a.dataset.type);
+    sheet.scrollTop = top; $('[data-type][aria-current="true"]', sheet)?.focus({ preventScroll:true });
   }));
 
   // القلب
@@ -621,6 +648,12 @@ function appSteps(p){
     : p.wiring?.startsWith('breaker') ? 'دوس على زر الجوزة لمدة 5 ثواني تقريباً لحد ما ضوء الواي فاي يرمش بسرعة.'
     : p.cat === 'more' ? 'دوس على زر الجهاز (أو زر إعادة الضبط) 5 ثواني لحد ما الضوء يرمش بسرعة.'
     : 'دوس على اللمسة أو زر الجهاز 5 إلى 6 ثواني لحد ما الضوء الأزرق يرمش بسرعة.';
+  if(p.zigbee) return [
+    ['اربط روتر زكبي أول', 'شغّل <a href="#p/6">روتر زكبي</a> وضيفه على تطبيق Smart Life.'],
+    ['وضع الاقتران', press],
+    ['أضف السويج من صفحة الروتر', 'بالتطبيق افتح روتر زكبي، واختار إضافة جهاز.'],
+    ['سمّيه', 'مثل «ضوء الصالة». خلص، صار تتحكم بيه من أي مكان.'],
+  ];
   return [
     ['نزّل Smart Life وسوّي حساب', 'من App Store أو Google Play.'],
     ['تلفونك على واي فاي 2.4GHz', 'الأجهزة ما تتصل على شبكة 5GHz.'],

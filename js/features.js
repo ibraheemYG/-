@@ -240,7 +240,7 @@ function initHome(products){
     lock:{ html:() => lockHTML(by('21')), of:p => p.lock, lead:'قفل الأطفال موجود بـ', note:'' },
   };
   const show = k => {
-    const v = views[k], ps = products.filter(v.of);
+    const v = views[k], ps = products.filter(p => !p.parent && v.of(p));
     tabs.forEach(b => { const on = b.dataset.fx === k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
     box.setAttribute('aria-labelledby', 'fx-tab-' + k);
     box.innerHTML = v.html();
