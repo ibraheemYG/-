@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>زيارات سويجو</title>
+  <link rel="stylesheet" href="css/style.css?v=20261227-1">
+  <link rel="stylesheet" href="css/stats.css?v=20261227-1">
+</head>
+<body class="st">
+  <header class="bar">
+    <a href="./" class="brand" aria-label="سويجو — المتجر">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6"/><circle cx="16" cy="16" r="5.5"/></svg>
+      <span>سويجو</span>
+    </a>
+    <button type="button" class="btn btn-glass btn-sm" id="logout" hidden>خروج</button>
+  </header>
+
+  <main class="st-main">
+    <form class="st-gate" id="gate" hidden>
+      <h1 id="gate-title">زيارات الموقع</h1>
+      <p id="gate-text"></p>
+      <input type="text" name="username" value="swicho" autocomplete="username" hidden>
+      <label id="code-wrap" hidden>رمز التفعيل<input id="code" type="text" dir="ltr" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false"></label>
+      <label>الباسوورد<input id="pass" type="password" dir="ltr" autocomplete="current-password" required></label>
+      <label id="pass2-wrap" hidden>الباسوورد مرة ثانية<input id="pass2" type="password" dir="ltr" autocomplete="new-password"></label>
+      <p class="st-err" id="gate-err" role="alert"></p>
+      <button class="btn btn-ink" id="gate-go">دخول</button>
+    </form>
+    <p class="st-msg" id="msg" role="status">دنحمّل الأرقام…</p>
+    <div id="board" hidden></div>
+  </main>
+  <div class="st-tip" id="tip" hidden></div>
+
+  <script src="js/products.js?v=20261227-1"></script>
+  <script src="js/stats-board.js?v=20261227-1"></script>
+</body>
+</html>

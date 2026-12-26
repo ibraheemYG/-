@@ -13,6 +13,9 @@ const iqd = n => `${fmt(n)} د.ع`;
 const inStock = p => p.stock !== 'out';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+// يخبّر العدّاد (js/stats.js) إذا موجود
+const stat = (kind, item = null) => window.dispatchEvent(new CustomEvent('swicho:stat', { detail:{ kind, item } }));
+
 /* ===================== السلة ===================== */
 const Cart = {
   get(){ try { return JSON.parse(localStorage.getItem('swayjat_cart') || '[]'); } catch { return []; } },
@@ -23,7 +26,7 @@ const Cart = {
     const ex = c.find(i => i.id === id && (i.color || null) === color);
     if(ex) ex.qty = Math.min(99, ex.qty + qty);
     else c.push({ id, name: p.name, price: p.price, qty, img: p.img, color });
-    Cart.set(c);
+    Cart.set(c); stat('cart', id);
     return true;
   },
   count(){ return Cart.get().reduce((s, i) => s + (i.qty || 0), 0); },
@@ -463,6 +466,7 @@ const sheet = $('#sheet');
 let lastFocus = null;
 function openProduct(id, tab){
   const p = byId[id]; if(!p){ return; }
+  stat('product', id);
   const sold = !inStock(p);
   const cat = categories.find(c => c.id === p.cat);
   const wiring = wiringSVG(p);
@@ -832,6 +836,7 @@ function renderCheckout(){
     L.push('---', 'المنتجات: ' + iqd(sub));
     if(disc) L.push(`كود الخصم (${code}): −${iqd(disc)}`);
     L.push('التوصيل: ' + iqd(DELIVERY_FEE), 'الإجمالي: ' + iqd(sub - disc + DELIVERY_FEE));
+    stat('order');
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(L.join('\n'))}`, '_blank', 'noopener');
   });
 }
