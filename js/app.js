@@ -409,32 +409,33 @@ function plateFaces(p){
 
 /* حاسبة الحمل */
 const LAMPS = [['LED 9 واط', 9], ['LED 12 واط', 12], ['LED 18 واط', 18], ['سبوت 7 واط', 7], ['ثريا LED 60 واط', 60], ['فلورسنت 36 واط', 36], ['هالوجين 100 واط', 100]];
-function loadCalc(g){
+function loadCalc(g, max){
   const rows = Array.from({ length: g }, (_, i) => `
-    <div class="load-row" data-row="${i}">
+    <div class="load-row" data-row="${i}" data-max="${max}">
       <span class="lname">الخط ${i + 1}</span>
       <div class="load-ctl">
         <select aria-label="نوع الضوء بالخط ${i + 1}">${LAMPS.map(([n, w], k) => `<option value="${w}" ${k === 1 ? 'selected' : ''}>${n}</option>`).join('')}</select>
         <div class="qty"><button type="button" data-d="-1" aria-label="إنقاص">−</button><output>4</output><button type="button" data-d="1" aria-label="زيادة">+</button></div>
       </div>
-      <div class="meter"><span class="digits"><span>0</span> W</span><div class="track"><div class="fill"></div></div><span class="muted" style="font-size:.85rem">/ 600</span></div>
+      <div class="meter"><span class="digits"><span>0</span> W</span><div class="track"><div class="fill"></div></div><span class="muted" style="font-size:.85rem">/ ${max}</span></div>
     </div>`).join('');
   return `<div class="load-calc">${rows}</div>`;
 }
 function bindLoadCalc(root){
   $$('.load-row', root).forEach(row => {
     const sel = $('select', row), out = $('output', row), dig = $('.digits span', row), fill = $('.fill', row), meter = $('.meter', row);
+    const max = +row.dataset.max;
     let shown = 0, raf;
     const update = () => {
       const w = (+sel.value) * (+out.value);
-      fill.style.width = Math.min(100, w / 6) + '%';
-      w > 600 ? meter.setAttribute('data-over', '') : meter.removeAttribute('data-over');
-      $('.muted', meter).textContent = w > 600 ? '/ 600 — أكثر من المسموح، وزّعها على خطين' : '/ 600';
+      fill.style.width = Math.min(100, w / max * 100) + '%';
+      w > max ? meter.setAttribute('data-over', '') : meter.removeAttribute('data-over');
+      $('.muted', meter).textContent = w > max ? `/ ${max} — أكثر من المسموح، وزّعها على خطين` : `/ ${max}`;
       const from = shown, t0 = performance.now();
       cancelAnimationFrame(raf);
       const stepF = now => { const k = Math.min(1, (now - t0) / 350); shown = Math.round(from + (w - from) * (1 - Math.pow(1 - k, 3))); dig.textContent = shown; if(k < 1) raf = requestAnimationFrame(stepF); };
       raf = requestAnimationFrame(stepF);
-      meter.setAttribute('aria-label', `${w} واط من 600${w > 600 ? '، أكثر من المسموح' : ''}`);
+      meter.setAttribute('aria-label', `${w} واط من ${max}${w > max ? '، أكثر من المسموح' : ''}`);
     };
     sel.addEventListener('change', update);
     $$('button', row).forEach(b => b.addEventListener('click', () => { out.value = Math.max(0, Math.min(40, +out.value + +b.dataset.d)); update(); }));
@@ -535,7 +536,7 @@ function openProduct(id, tab){
           <ol class="stages" id="stages">${wiring.stages.map((s, i) => `<li><button type="button" data-st="${i}"><span class="n">${i + 1}</span><span><b>${s.b}</b><small>${s.d}</small></span></button></li>`).join('')}</ol>
         </div>
         <p class="muted" style="margin-top:14px;font-size:.9rem">أسماء الأطراف ممكن تختلف شوية حسب الموديل — اتبع الكتابة المطبوعة على ظهر الجهاز.</p>
-        ${isGlassGangs ? `<h3>حاسبة الحمل: كم ضوء يتحمّل كل خط؟</h3><p class="muted" style="margin-bottom:12px">كل خط يتحمّل 600 واط. اختار نوع وعدد الأضواء:</p>${loadCalc(p.gangs)}` : ''}
+        ${isGlassGangs && !(p.zigbee && p.gangs > 1) ? `<h3>حاسبة الحمل: كم ضوء يتحمّل كل خط؟</h3><p class="muted" style="margin-bottom:12px">كل خط يتحمّل ${p.watts || 600} واط. اختار نوع وعدد الأضواء:</p>${loadCalc(p.gangs, p.watts || 600)}` : ''}
       ` : `<p style="font-size:1.05rem">${noWire}</p>`}
       ${onTrack ? `<h3>${p.wiring === 'track' ? 'شلون تتركب البلكات عليها' : 'شلون يتركب على السجة'}</h3>${TRACK.demoHTML(p.wiring === 'track' ? plugs : [p])}
         ${p.wiring === 'track' ? `<p style="margin:14px 0 8px">السجة تاخذ بلكاتها الخاصة بس:</p>
