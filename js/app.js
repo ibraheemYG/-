@@ -197,7 +197,7 @@ const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12
 function tileHTML(p){
   const sold = !inStock(p);
   const tag = sold ? '<span class="tag">نفدت الكمية</span>' : p.oldPrice ? '<span class="tag sale">خصم</span>' : '';
-  const facts = [p.neutral ? 'يحتاج نيوترال' : ['plug','bulb','wireless'].includes(p.wiring) ? 'بدون تأسيس' : p.wiring === 'track' ? 'تنربط بالحايط' : p.wiring === 'trackplug' ? 'يتركب على السجة' : p.wiring === 'thermostat' ? 'بطاريات وتايب سي' : p.leakage ? 'حماية إيرث لكج' : '', p.meter ? 'يقرأ الأمبير' : ''].filter(Boolean);
+  const facts = [p.neutral ? 'يحتاج نيوترال' : ['plug','bulb','wireless'].includes(p.wiring) ? 'بدون تأسيس' : p.wiring === 'track' ? 'تنربط بالحايط' : p.wiring === 'trackplug' ? 'يتركب على السجة' : p.wiring === 'thermostat' ? 'للتبريد المركزي أو التدفئة' : p.leakage ? 'حماية إيرث لكج' : '', p.meter ? 'يقرأ الأمبير' : ''].filter(Boolean);
   const needs = facts.length ? `<div class="needs">${facts.join(' · ')}</div>` : '';
   const size = ['mini1','mini2','mini3','mini4','relay','dc','plug','trackplug','wireless','bulb','thermostat'].includes(p.wiring) ? 's' : (p.wiring || '').startsWith('breaker') || p.wiring === 'track' ? 'm' : 'l';
   return `<article class="tile${sold ? ' sold' : ''}" data-size="${size}">
@@ -467,7 +467,7 @@ function openProduct(id, tab){
     trackplug: 'ما يحتاج أسلاك: يتركب على السجة بس، وما ينشبك ببلك الحايط.',
     bulb: 'ما يحتاج أسلاك: تسكره بمكان المصباح العادي. خلي السويج العادي مال الضوء دائماً شغّال حتى يبقى متصل.',
     wireless: 'ما يحتاج تأسيس كهرباء: تحطّه بمكانه وتضيفه على التطبيق.',
-    thermostat: `الثرموستات نفسه ياخذ كهربته من البطاريات أو كيبل التايب سي. أما ربطه بجهازك فيختلف حسب نوع الجهاز، <a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('هلا، أريد أركّب الثرموستات الذكي، جهازي هو: ')}" target="_blank" rel="noopener">اكتبلنا نوع جهازك على الواتساب</a> قبل ما تشتري.`,
+    thermostat: `الثرموستات نفسه ياخذ كهربته من البطاريات أو كيبل التايب سي. أما ربطه بالتبريد المركزي أو التدفئة فيختلف حسب نوع الجهاز، <a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('هلا، أريد أركّب الثرموستات الذكي، جهازي هو: ')}" target="_blank" rel="noopener">اكتبلنا نوع جهازك على الواتساب</a> قبل ما تشتري.`,
   }[p.wiring];
 
   const tabs = [['specs','المواصفات'], ...(FX.has(p) ? [['features','الميزات']] : []), ['wiring','طريقة الربط'], ['box','بالعلبة'], ...(onTrack ? [] : [['app','التطبيق']])];
