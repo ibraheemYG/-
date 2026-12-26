@@ -241,7 +241,7 @@ const TERM_INFO = {
   'L': 'السلك الجاي من الجوزة. لونه بالغالب بني أو أحمر.',
   'L-in': 'السلك الحار الجاي من الجوزة.',
   'N': 'النيوترال، السلك الراجع. لونه بالغالب أزرق، وبدونه الجهاز ما يشتغل.',
-  'N-in': 'السلك الأزرق من الجوزة أو حزمة البارد بالعلبة.',
+  'N-in': 'السلك الأزرق من الجوزة أو حزمة البارد ببوكس الحايط.',
   'N-Out': 'السلك البارد الرايح للضوء.',
   'L-Out': 'السلك الحار الرايح للضوء أو الثريا.',
   'E': 'سلك أخضر بأصفر، للحماية.',
@@ -335,7 +335,7 @@ function wiringSVG(p){
   ];
   if(loads.length) st.push({ tags:['load'], b: loads.length > 1 ? 'اربط خطوط الإنارة' : 'اربط خط الحمل', d: loads.length > 1 ? 'كل سلك ضوء على طرفه، بنفس ترتيب اللمسات.' : 'السلك اللي يروح للجهاز على طرف الخروج.' });
   if(swGroup) st.push({ tags:['sw'], b:'اربط سويجك القديم', d:'أسلاك السويج العادي على S (و COM إذا موجود)، حتى يبقى يشتغل باليد.' });
-  st.push({ tags:['L','N','E','load','sw'], b: t.startsWith('mini') || t === 'relay' || t === 'dc' ? 'ثبّت الوحدة' : 'ثبّت الإطار والواجهة', d: t.startsWith('mini') ? 'دخّل الوحدة ورا السويج بالعلبة.' : t === 'glass' || t === 'fan' || t === 'load' || t === 'socket' ? 'الإطار المعدني بالبراغي على العلبة، وبعدين ركّب الواجهة الزجاجية.' : 'ثبّتها بمكان جاف وبعيد عن الحرارة.' });
+  st.push({ tags:['L','N','E','load','sw'], b: t.startsWith('mini') || t === 'relay' || t === 'dc' ? 'ثبّت الوحدة' : 'ثبّت الإطار والواجهة', d: t.startsWith('mini') ? 'دخّل الوحدة ببوكس الحايط ورا السويج.' : t === 'glass' || t === 'fan' || t === 'load' || t === 'socket' ? 'الإطار المعدني بالبراغي على بوكس الحايط، وبعدين ركّب الواجهة الزجاجية.' : 'ثبّتها بمكان جاف وبعيد عن الحرارة.' });
   st.push({ tags:['L','N','E','load','sw'], b:'شغّل الجوزة واربطه بالتطبيق', d:'الضوء الأزرق يرمش — كمّل من قسم «التطبيق».', lit:true });
   return { svg, stages: st };
 }
@@ -502,7 +502,7 @@ function openProduct(id, tab){
     <div class="panel" role="tabpanel" id="panel-specs" aria-labelledby="tab-specs">
       <h3>المواصفات</h3>
       <dl class="specs">${[...(p.specs || []), ...FX.specs(p)].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}<dt>الضمان</dt><dd>سنة</dd></dl>
-      ${p.neutral ? `<div class="callout">هذا المنتج <b>يحتاج سلك نيوترال</b> بالعلبة. <a href="#neutral" data-close>شلون أعرف إذا عندي نيوترال؟</a></div>` : ''}
+      ${p.neutral ? `<div class="callout">هذا المنتج <b>يحتاج سلك بارد (نيوترال)</b> ببوكس الحايط ورا السويج. <a href="#neutral" data-close>شلون أعرف إذا عندي نيوترال؟</a></div>` : ''}
     </div>
     ${FX.has(p) ? `<div class="panel" role="tabpanel" id="panel-features" aria-labelledby="tab-features" hidden>${FX.panel(p)}</div>` : ''}
     <div class="panel" role="tabpanel" id="panel-wiring" aria-labelledby="tab-wiring" hidden>
@@ -530,7 +530,7 @@ function openProduct(id, tab){
         : '<p style="margin-top:14px">يحتاج سجة: <a href="#p/19/wiring">سجة 30 سم</a> أو <a href="#p/30/wiring">سجة 40 سم</a>.</p>'}` : ''}
     </div>
     <div class="panel" role="tabpanel" id="panel-box" aria-labelledby="tab-box" hidden>
-      <h3>شنو يجي بالعلبة</h3>
+      <h3>شنو يجي بعلبة المنتج</h3>
       ${p.box ? `<ul class="box-list">${p.box.map(b => `<li>${boxIcon(b)}<span>${b}</span></li>`).join('')}</ul>`
         : `<p>محتويات العلبة لهذا المنتج نأكدها لك قبل الشحن. <a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('شنو يجي بعلبة ' + p.name + '؟')}" target="_blank" rel="noopener">اسألنا على الواتساب</a>.</p>`}
       <div class="callout">ضمان سنة على المنتج. التوصيل ${iqd(DELIVERY_FEE)} لكل المحافظات.</div>
@@ -653,20 +653,20 @@ window.addEventListener('hashchange', route);
 /* ===================== النيوترال ===================== */
 function initNeutral(){
   const res = $('#neutral-result'), illus = $('#box-illus');
-  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('هلا، هاي صورة علبة السويج مالتي، بيها نيوترال؟')}`;
+  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('هلا، هاي صورة بوكس الحايط ورا سويجي، بيه نيوترال؟')}`;
   const show = v => {
     illus.dataset.neutral = v;
     $$('#neutral .seg button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.neutral === v)));
     res.innerHTML = v === 'yes'
       ? `<h3>تمام، تكدر تركّب أي سويج زجاجي أو ميني سويج.</h3><p>اختار حسب عدد الأضواء اللي يشغّلها سويجك الحالي.</p>
          <ul><li><a href="#cat-glass">السويجات الزجاجية</a> — تبدّل السويج القديم.</li><li><a href="#cat-mini">الميني سويج</a> — يبقى سويجك القديم وتنخفي الوحدة خلفه.</li></ul>`
-      : `<h3>بدون نيوترال، السويجات الذكية ما تشتغل بهاي العلبة.</h3><p>عندك ثلاث خيارات:</p>
+      : `<h3>بدون نيوترال، السويجات الذكية ما تشتغل بهذا المكان.</h3><p>عندك ثلاث خيارات:</p>
          <ul>
-           <li>كهربائي يسحب سلك نيوترال للعلبة — <b>عدنا تركيب ببغداد</b> والأجور بالاتفاق.</li>
+           <li>كهربائي يسحب سلك نيوترال لبوكس الحايط — <b>عدنا تركيب ببغداد</b> والأجور بالاتفاق.</li>
            <li>تتحكم بالخط كلّه من اللوحة عن طريق <a href="#cat-breakers">جوزة ذكية</a> (اللوحة بيها نيوترال).</li>
            <li>تستعمل <a href="#p/13">مصباح ذكي</a> أو <a href="#p/12">مقبس محمول</a> — ما يحتاجن أسلاك.</li>
          </ul>
-         <p style="margin-top:10px">مو متأكد؟ <a href="${wa}" target="_blank" rel="noopener">صوّر العلبة ودزّها النا على الواتساب</a>.</p>`;
+         <p style="margin-top:10px">مو متأكد؟ <a href="${wa}" target="_blank" rel="noopener">صوّر بوكس الحايط ودزّ الصورة على الواتساب</a>.</p>`;
   };
   $$('#neutral .seg button').forEach(b => b.addEventListener('click', () => show(b.dataset.neutral)));
   const hl = $('#neutral [data-hl]');

@@ -7,7 +7,7 @@
   <meta name="description" content="سويجات وجوزات ومقابس ذكية WiFi تشتغل مع Smart Life وأليكسا وجوجل. شوف طريقة الربط لكل منتج، شنو يجي بالعلبة، واطلب على الواتساب. ضمان سنة، توصيل لكل المحافظات.">
   <meta name="theme-color" content="#6fb5a1">
   <link rel="preload" href="assets/fonts/readex-pro-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261226-3">
+  <link rel="stylesheet" href="css/style.css?v=20261226-4">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 </head>
 <body>
@@ -39,7 +39,7 @@
 
       <div class="hero-copy">
         <h1>دوس على اللمسة<br>وشوف الضوّ يشتغل</h1>
-        <p class="lede">سويجات زجاجية ذكية تبدّل سويجك القديم بنفس العلبة. تشغّلها بيدك، من التلفون، أو بصوتك.</p>
+        <p class="lede">سويجات زجاجية ذكية تبدّل سويجك القديم بنفس مكانه. تشغّلها بيدك، من التلفون، أو بصوتك.</p>
       </div>
 
       <div class="hero-stage">
@@ -60,7 +60,7 @@
             <span class="hero-price" id="hero-price">20,000 د.ع</span>
           </div>
           <ul class="hero-facts">
-            <li>يحتاج سلك نيوترال بالعلبة</li>
+            <li>يحتاج سلك بارد (نيوترال) بالحايط</li>
             <li id="hero-load">600 واط لكل خط</li>
             <li>WiFi — بدون جهاز إضافي</li>
           </ul>
@@ -124,30 +124,41 @@
     <!-- النيوترال -->
     <section id="neutral" class="neutral-section">
       <div class="section-head">
-        <h2>علبة سويجك بيها بارد (نيوترال)؟</h2>
-        <p>السويجات الزجاجية تحتاج سلك البارد (النيوترال) حتى تبقى شغّالة ومتصلة بالواي فاي، والميني سويجات عدنا تحتاجه هم. افحص علبتك بدقيقة:</p>
+        <h2>بوكس الحايط بيه سلك بارد (نيوترال)؟</h2>
+        <p>السويجات الزجاجية تحتاج سلك البارد (النيوترال) حتى تبقى شغّالة ومتصلة بالواي فاي، والميني سويجات عدنا تحتاجه هم.</p>
+        <p class="box-def"><b>بوكس الحايط</b> هو المكان المحفور بالحايط ورا سويجك القديم، وبيه الأسلاك. افحصه بدقيقة:</p>
       </div>
       <div class="neutral-layout">
         <ol class="neutral-steps">
           <li><b>اطفي الجوزة</b> مال الغرفة من لوحة الكهرباء.</li>
-          <li><b>فك السويج القديم</b> من العلبة وطلّعه شوية لبرّه.</li>
-          <li data-hl="n" tabindex="0"><b>شوف الأسلاك:</b> البارد عادةً سلك أزرق<span class="chip-n" aria-hidden="true"></span>(«بارد» بالرسم)، يا مربوط حزمة بالعلبة يا جاي من الجوزة.</li>
+          <li><b>فك السويج القديم</b> من الحايط وطلّعه شوية لبرّه، حتى تشوف البوكس اللي وراه.</li>
+          <li data-hl="n" tabindex="0"><b>شوف الأسلاك داخل البوكس:</b> البارد عادةً سلك أزرق<span class="chip-n" aria-hidden="true"></span>(«بارد» بالرسم)، وأكثر الأحيان مربوط حزمة وحده وما واصل للسويج القديم.</li>
         </ol>
         <div class="neutral-check">
           <div class="box-illus" id="box-illus" data-neutral="yes" aria-hidden="true">
-            <svg viewBox="0 0 220 170">
-              <rect x="20" y="10" width="180" height="150" rx="12" class="box-wall"/>
-              <rect x="40" y="30" width="140" height="110" rx="8" class="box-cavity"/>
-              <path class="wire w-l" d="M72 30 C72 64 82 76 92 98"/>
-              <path class="wire w-l1" d="M110 30 C112 62 106 80 108 98"/>
-              <path class="wire w-n" d="M150 30 C152 70 160 96 140 120 C124 136 96 132 82 124"/>
-              <rect x="84" y="96" width="52" height="20" rx="4" class="box-sw"/>
-              <text x="66" y="48" class="box-lbl">حار</text>
-              <text x="117" y="48" class="box-lbl">L1</text>
-              <text x="179" y="48" class="box-lbl w-n-lbl">بارد</text>
+            <svg viewBox="0 0 340 220">
+              <rect x="4" y="4" width="332" height="212" rx="14" class="box-wall"/>
+              <rect x="178" y="44" width="136" height="136" rx="12" class="box-rim"/>
+              <rect x="188" y="54" width="116" height="116" rx="6" class="box-cavity"/>
+              <circle cx="246" cy="49" r="2.6" class="box-screw"/><circle cx="246" cy="175" r="2.6" class="box-screw"/>
+              <ellipse cx="246" cy="62" rx="36" ry="6" class="box-pipe"/>
+              <path class="wire w-l" d="M224 62 C222 86 212 98 188 102 C158 107 130 100 96 100"/>
+              <path class="wire w-l1" d="M240 62 C240 100 218 126 188 130 C158 134 130 124 96 124"/>
+              <path class="wire w-n" d="M260 62 C262 82 274 96 269 118"/>
+              <path class="wire w-n" d="M274 62 C284 84 284 100 275 118"/>
+              <rect x="261" y="114" width="22" height="24" rx="6" class="box-cap w-n-lbl"/>
+              <g transform="rotate(-6 74 112)">
+                <rect x="32" y="70" width="84" height="84" rx="9" class="box-sw"/>
+                <rect x="55" y="87" width="38" height="50" rx="5" class="box-key"/><path d="M55 112h38" class="box-key"/>
+              </g>
+              <text x="246" y="32" class="box-cap-t">بوكس الحايط</text>
+              <text x="74" y="184" class="box-cap-t">سويجك القديم</text>
+              <text x="150" y="94" class="box-lbl box-lbl--ink">حار</text>
+              <text x="150" y="150" class="box-lbl box-lbl--ink">للضوء</text>
+              <text x="272" y="156" class="box-lbl w-n-lbl">بارد</text>
             </svg>
           </div>
-          <div class="seg" role="radiogroup" aria-label="شنو شفت بالعلبة؟">
+          <div class="seg" role="radiogroup" aria-label="شنو شفت ببوكس الحايط؟">
             <button type="button" role="radio" aria-checked="true" data-neutral="yes">شفت سلك أزرق</button>
             <button type="button" role="radio" aria-checked="false" data-neutral="no">بس سلكين، ماكو أزرق</button>
           </div>
@@ -235,10 +246,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/products.js?v=20261226-3"></script>
-  <script src="js/features.js?v=20261226-3"></script>
-  <script src="js/track.js?v=20261226-3"></script>
-  <script src="js/app.js?v=20261226-3"></script>
-  <script src="js/catalog.js?v=20261226-3" defer></script>
+  <script src="js/products.js?v=20261226-4"></script>
+  <script src="js/features.js?v=20261226-4"></script>
+  <script src="js/track.js?v=20261226-4"></script>
+  <script src="js/app.js?v=20261226-4"></script>
+  <script src="js/catalog.js?v=20261226-4" defer></script>
 </body>
 </html>
